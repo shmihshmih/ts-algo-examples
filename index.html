@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пять разделов по алгоритмам и 225 задач с решениями на TypeScript и самопроверкой.">
+  <title>Основы алгоритмов · TypeScript</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./practice.js"></script>
+  <script defer src="./mcconnell.js"></script>
+  <script defer src="./advanced-practice.js"></script>
+  <script defer src="./applications-practice.js"></script>
+  <script defer src="./patterns-practice.js"></script>
+  <script defer src="./study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">TS</span> Алгоритмы</a>
+      <nav aria-label="Основная навигация">
+        <a href="#learning-route">С чего начать</a>
+        <a href="#contents">Оглавление</a>
+        <a href="#book-notes">Книги</a>
+        <a href="./frontend.html">Алгоритмы во frontend</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <div class="hero">
+      <div>
+        <p class="hero-label">Практикум на TypeScript</p>
+        <h1>Основы алгоритмов</h1>
+        <p class="hero-text">Пять тематических разделов и 225 задач на TypeScript. От первых оценок сложности до строкового поиска, графов и параллельных вычислений.</p>
+        <a class="button primary" href="#complexity">Начать обучение</a>
+      </div>
+      <figure class="search-example">
+        <figcaption>Бинарный поиск</figcaption>
+        <p>Ищем <code>14</code> в отсортированном массиве</p>
+        <div class="array" role="img" aria-label="Массив из чисел 2, 5, 8, 11, 14, 17, 21">
+          <span class="discarded">2</span><span class="discarded">5</span><span class="discarded">8</span><span class="pivot">11</span><span class="target">14</span><span>17</span><span>21</span>
+        </div>
+        <p class="array-caption"><code>11 &lt; 14</code> · продолжаем справа от середины</p>
+      </figure>
+    </div>
+
+    <section class="chapter route-panel" id="learning-route" aria-labelledby="route-title">
+      <h2 id="route-title">С чего начать</h2>
+      <p>Начни с тем, которые чаще пригождаются. Если времени мало, выбери начальный уровень. Отметки применимости — учебный ориентир по широте практических применений и типовым задачам.</p>
+      <div data-route hidden>
+        <form class="route-filters" data-route-filters>
+          <label class="route-filter">Сложность
+            <select name="level">
+              <option value="all">Любая сложность</option>
+              <option value="basic">Начальный</option>
+              <option value="intermediate">Средний</option>
+              <option value="advanced">Продвинутый</option>
+            </select>
+          </label>
+          <label class="route-filter">Применимость
+            <select name="use">
+              <option value="all">Любая применимость</option>
+              <option value="common" selected>Часто пригождается</option>
+              <option value="situational">По ситуации</option>
+              <option value="specialized">Узкая область</option>
+            </select>
+          </label>
+        </form>
+        <p class="route-count" data-route-count role="status"></p>
+        <ul class="route-results" data-route-results></ul>
+      </div>
+      <noscript><p><a href="#complexity">Оценка сложности</a> и <a href="#hash-map">массивы и хеш-таблицы</a> — первые темы маршрута.</p></noscript>
+    </section>
+
+    <div class="study-layout">
+      <aside class="sidebar" id="contents">
+        <nav aria-labelledby="contents-title">
+          <h2 id="contents-title">Оглавление</h2>
+          <ul>
+            <li class="toc-branch">
+              <a class="toc-section" href="#foundations">Основы и структуры данных</a>
+              <details class="toc-topics" open>
+                <summary aria-label="Подтемы раздела «Основы и структуры данных»"><span aria-hidden="true"></span></summary>
+                <ul>
+                  <li><a href="#complexity">Оценка сложности и рекурсия</a></li>
+                  <li><a href="#hash-map">Массивы и хеш-таблицы</a></li>
+                  <li><a href="#stack">Стек и очередь</a></li>
+                  <li><a href="#monotonic-stack">Монотонный стек</a></li>
+                  <li><a href="#expression-parsing">Разбор выражений</a></li>
+                  <li><a href="#linked-list">Связные списки</a></li>
+                  <li><a href="#priority-queue">Куча и очередь с приоритетом</a></li>
+                  <li><a href="#lru-cache">Кэш недавних элементов (LRU)</a></li>
+                  <li><a href="#data-structure-design">Проектирование структур данных</a></li>
+                  <li><a href="#bit-operations">Битовые операции</a></li>
+                </ul>
+              </details>
+            </li>
+            <li class="toc-branch">
+              <a class="toc-section" href="#search-and-sort">Поиск, сортировка и строки</a>
+              <details class="toc-topics" open>
+                <summary aria-label="Подтемы раздела «Поиск, сортировка и строки»"><span aria-hidden="true"></span></summary>
+                <ul>
+                  <li><a href="#sliding-window">Два указателя и скользящее окно</a></li>
+                  <li><a href="#sorted-two-pointers">Два указателя после сортировки</a></li>
+                  <li><a href="#index-placement">Индексы как память</a></li>
+                  <li><a href="#monotonic-queue">Монотонная очередь</a></li>
+                  <li><a href="#difference-array">Массив разностей</a></li>
+                  <li><a href="#fenwick-tree">Дерево Фенвика</a></li>
+                  <li><a href="#segment-tree">Дерево отрезков</a></li>
+                  <li><a href="#binary-search">Бинарный поиск</a></li>
+                  <li><a href="#binary-search-answer">Бинарный поиск по ответу</a></li>
+                  <li><a href="#intervals">Сортировка и интервалы</a></li>
+                  <li><a href="#sorting-selection">Сортировка и выбор</a></li>
+                  <li><a href="#string-matching">Поиск подстрок</a></li>
+                  <li><a href="#rolling-hash">Скользящий хеш и Рабин — Карп</a></li>
+                  <li><a href="#palindromes">Поиск палиндромов</a></li>
+                  <li><a href="#trie">Префиксное дерево (trie)</a></li>
+                  <li><a href="#data-compression">Сжатие строк и код Хаффмана</a></li>
+                </ul>
+              </details>
+            </li>
+            <li class="toc-branch">
+              <a class="toc-section" href="#graph-and-design">Графы и способы решения</a>
+              <details class="toc-topics" open>
+                <summary aria-label="Подтемы раздела «Графы и способы решения»"><span aria-hidden="true"></span></summary>
+                <ul>
+                  <li><a href="#graphs">Деревья, графы и обходы</a></li>
+                  <li><a href="#binary-trees">Двоичные деревья</a></li>
+                  <li><a href="#binary-search-tree">Двоичное дерево поиска (BST)</a></li>
+                  <li><a href="#bfs-variants">Варианты поиска в ширину (BFS)</a></li>
+                  <li><a href="#graph-connectivity">Циклы и компоненты графа</a></li>
+                  <li><a href="#weighted-graphs">Взвешенные графы</a></li>
+                  <li><a href="#astar">Поиск маршрута A*</a></li>
+                  <li><a href="#constrained-paths">Кратчайшие пути с ограничениями</a></li>
+                  <li><a href="#greedy">Жадные алгоритмы</a></li>
+                  <li><a href="#scheduling-decisions">Планирование и выбор при неполной информации</a></li>
+                  <li><a href="#random-sampling">Случайное перемешивание и выборка</a></li>
+                  <li><a href="#dynamic-programming">Динамическое программирование</a></li>
+                  <li><a href="#kadane">Алгоритм Кадане и суммы отрезков</a></li>
+                  <li><a href="#subsequence-dp">Подпоследовательности и динамика</a></li>
+                  <li><a href="#backtracking">Бэктрекинг</a></li>
+                </ul>
+              </details>
+            </li>
+            <li class="toc-branch">
+              <a class="toc-section" href="#computation">Вычисления и параллельность</a>
+              <details class="toc-topics" open>
+                <summary aria-label="Подтемы раздела «Вычисления и параллельность»"><span aria-hidden="true"></span></summary>
+                <ul>
+                  <li><a href="#numeric-algorithms">Численные алгоритмы</a></li>
+                  <li><a href="#matrix-traversal">Двумерные массивы</a></li>
+                  <li><a href="#parallel-algorithms">Параллельные алгоритмы</a></li>
+                </ul>
+              </details>
+            </li>
+            <li class="toc-branch">
+              <a class="toc-section" href="#models">Модели вычислений</a>
+              <details class="toc-topics" open>
+                <summary aria-label="Подтемы раздела «Модели вычислений»"><span aria-hidden="true"></span></summary>
+                <ul>
+                  <li><a href="#automata">Автоматы и сложность задач</a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a href="#solution-checklist">Чек-лист решения</a></li>
+            <li><a href="#book-notes">Книги и маршрут чтения</a></li>
+            <li><a href="./frontend.html">Алгоритмы во frontend</a></li>
+          </ul>
+        </nav>
+        <div class="progress-card" data-progress hidden>
+          <label for="study-progress">Пройдено проверок</label>
+          <strong data-progress-count></strong>
+          <progress id="study-progress" value="0"></progress>
+        </div>
+      </aside>
+
+      <div class="chapters">
+        <section class="module" id="foundations" aria-labelledby="foundations-title">
+          <header class="module-header">
+            <h2 id="foundations-title">Основы и структуры данных</h2>
+            <p>Научись оценивать работу программы и выбирать способ хранения данных.</p>
+            <ul class="module-links">
+              <li><a href="#complexity">Оценка сложности и рекурсия</a></li>
+              <li><a href="#hash-map">Массивы и хеш-таблицы</a></li>
+              <li><a href="#stack">Стек и очередь</a></li>
+              <li><a href="#monotonic-stack">Монотонный стек</a></li>
+              <li><a href="#expression-parsing">Разбор выражений</a></li>
+              <li><a href="#linked-list">Связные списки</a></li>
+              <li><a href="#priority-queue">Куча и очередь с приоритетом</a></li>
+              <li><a href="#lru-cache">Кэш недавних элементов (LRU)</a></li>
+              <li><a href="#data-structure-design">Проектирование структур данных</a></li>
+              <li><a href="#bit-operations">Битовые операции</a></li>
+            </ul>
+          </header>
+
+          <section class="chapter" id="complexity" data-level="basic" data-use="common">
+            <h3>Оценка сложности и рекурсия</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Представь, что ищешь нужную карточку среди <code>n</code> карточек. Если листать по одной, карточка может попасться сразу, а может оказаться последней. При 8 карточках придётся проверить до 8, при 16 — до 16. Такой рост называют линейным, <code>O(n)</code>.</p>
+              <p>Если карточки отсортированы, можно открыть середину и выбросить сразу половину: <code>8 → 4 → 2 → 1</code>. Удвоишь число карточек, а переход добавится только один. Это логарифмический рост, <code>O(log n)</code>. Если же сравнивать каждую карточку со всеми другими, удвоение входа даёт примерно в четыре раза больше пар. Это квадратичный рост, <code>O(n²)</code>.</p>
+              <p>Память — отдельный вопрос. Если копируешь все карточки, нужно место ещё для <code>n</code> штук. Если хранишь только номера двух позиций, число переменных от размера стопки не зависит. При рекурсии рисуй цепочку вызовов: каждый незавершённый вызов тоже занимает память.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Сначала выбери, что считать. Для поиска это может быть число сравнений с целью. У линейного поиска лучший случай — одно сравнение, худший — <var>n</var>. Средний случай зависит от того, с какой вероятностью цель находится на каждой позиции или отсутствует.</p>
+                <p><code>O</code> даёт верхнюю оценку роста, <code>Ω</code> — нижнюю, <code>Θ</code> — точный порядок роста. Эти обозначения применимы к любому выбранному случаю. Например, худшее число сравнений линейного поиска равно <code>Θ(n)</code>.</p>
+                <p>Для рекурсии укажи число вызовов, их размер и работу между вызовами. В модели сортировки слиянием положим, что слияние частей общей длины <var>n</var> стоит <var>n</var> операций. Для степеней двойки получаем <code>T(n) = 2T(n/2) + n</code> и <code>T(1) = 0</code>. На каждом уровне суммарно <var>n</var> работы, уровней <code>log₂ n</code>. Отдельно учти стек вызовов. При глубине <var>h</var> он занимает <code>O(h)</code>.</p>
+              </div>
+            </details>
+            <p class="study-note"><strong>Как заниматься.</strong> Сначала предскажи результат и оцени число операций. Затем напиши решение и проверь контрольный пример. Поле принимает JSON, например <code>3</code>, <code>true</code>, <code>[0,2]</code> или <code>"текст"</code>.</p>
+          </section>
+
+          <section class="chapter" id="hash-map" data-level="basic" data-use="common">
+            <h3>Массивы и хеш-таблицы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Допустим, из корзины приходит ID товара <code>b</code>, а в каталоге лежат пары <code>a → 100</code> и <code>b → 250</code>. Вместо повторного просмотра всего каталога один раз составь словарь <code>Map</code>. Теперь по ключу <code>b</code> сразу получишь цену <code>250</code>.</p>
+              <p><code>Set</code> отвечает на вопрос «мы уже это видели?». Если теги идут как <code>css, js, css</code>, первые два добавятся в набор, а второй <code>css</code> уже есть. Массив пригодится, когда важна позиция элемента. «Что стоит третьим?» можно узнать по индексу <code>2</code>, потому что нумерация начинается с нуля.</p>
+              <p>Для поиска по документам можно развернуть связь. Вместо списка слов в каждом документе построй <a href="#data-structure-design">обратный индекс</a>, где слово ведёт к номерам документов. Тогда для запроса «css и js» достаточно пересечь два списка номеров.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">Массив позволяет обратиться к элементу по индексу за <code>O(1)</code>. Когда нужно быстро узнать, встречалось ли значение, используй <code>Set</code>. Когда нужно ещё хранить его индекс или частоту, подойдёт <code>Map</code>. В типовой модели хеш-таблицы поиск и вставку оценивают как ожидаемое <code>O(1)</code>.</p>
+            </details>
+            <div class="exercise">
+              <h4>Пара с заданной суммой</h4>
+              <p>Даны массив целых чисел и цель. Верни индексы двух разных элементов, сумма которых равна цели, в порядке возрастания. Считай, что подходящих пар не больше одной. Если пары нет, верни <code>[]</code>.</p>
+              <pre class="example"><code>nums = [2, 7, 11, 15], target = 9
+Ответ [0, 1]</code></pre>
+              <form class="check" data-answer="[0,2]" novalidate hidden>
+                <label for="answer-hash-map"><strong>Самопроверка</strong> · Какие индексы вернёт <code>[3, 8, 3, 1]</code> при цели <code>6</code>?</label>
+                <div class="answer-row"><input id="answer-hash-map" name="answer" type="text" autocomplete="off" spellcheck="false" placeholder="[i, j]"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Для числа <code>x</code> ищи <code>target - x</code> среди элементов, которые уже прошли.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>Для каждого числа посчитай, сколько ему не хватает до 6. Первый <code>3</code> ищет ещё одну тройку, но словарь пока пуст. Запоминаем, что тройка стояла на позиции 0. Числу <code>8</code> нужен <code>−2</code>, которого нет. Второй <code>3</code> на позиции 2 наконец находит в словаре первый. Проверка до вставки гарантирует, что это две разные позиции.</p>
+                <p>Контрольный ответ — <code>[0, 2]</code>.</p>
+                <pre><code class="language-typescript">function twoSum(nums: number[], target: number): number[] {
+  const seen = new Map&lt;number, number&gt;();
+
+  for (let i = 0; i &lt; nums.length; i++) {
+    const previous = seen.get(target - nums[i]);
+    if (previous !== undefined) return [previous, i];
+    seen.set(nums[i], i);
+  }
+
+  return [];
+}</code></pre>
+                <p class="cost">Время <code>O(n)</code> в среднем · Память <code>O(n)</code></p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="stack" data-level="basic" data-use="common">
+            <h3>Стек и очередь</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Стек похож на стопку тарелок. Положили <code>A</code>, затем <code>B</code> — первой можно снять <code>B</code>. Так работает отмена правок. Если только что изменили заголовок, кнопка отмены сначала откатит именно заголовок. <code>push</code> кладёт элемент сверху, <code>pop</code> снимает его.</p>
+              <p>Очередь похожа на очередь в кассу. Если <code>A</code> пришёл раньше <code>B</code>, первым обслужат <code>A</code>. В программе удобно добавлять элементы в конец массива, а при чтении двигать номер следующего элемента. Так не нужно передвигать весь массив после каждого чтения.</p>
+              <p>Для скобок стек хранит, что закрывать следующим. Прочитали <code>([</code> — первой ждём <code>]</code>, потому что <code>[</code> открыли последней.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">Стек возвращает последний добавленный элемент, поэтому подходит для вложенных конструкций и отмены действий. В TypeScript его удобно представить массивом с <code>push</code> и <code>pop</code>. Очередь возвращает первый добавленный элемент и используется, например, в BFS. Для очереди в задачах на обход можно добавлять в конец массива и читать через индекс головы, обходясь без повторных вызовов <code>shift()</code>.</p>
+            </details>
+            <div class="exercise">
+              <h4>Правильные скобки</h4>
+              <p>Дана строка, состоящая только из <code>()[]{}</code>. Верни <code>true</code>, если каждая скобка закрывается скобкой своего типа в правильном порядке. Пустая строка считается правильной.</p>
+              <pre class="example"><code>s = "{[()]}"
+Ответ true</code></pre>
+              <form class="check" data-answer="false" novalidate hidden>
+                <label for="answer-stack"><strong>Самопроверка</strong> · Правильна ли строка <code>"([)]"</code>? Введи <code>true</code> или <code>false</code>.</label>
+                <div class="answer-row"><input id="answer-stack" name="answer" type="text" autocomplete="off" spellcheck="false" placeholder="true или false"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>При закрытии тебя интересует самая свежая незакрытая скобка.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>После двух первых символов в стеке лежат <code>(</code> и <code>[</code>, причём <code>[</code> сверху. Третий символ <code>)</code> пытается закрыть круглую скобку, пока квадратная ещё открыта. На этом сразу останавливаемся. Если ты дошёл до конца без ошибки, проверь, что в стеке не осталось открытых скобок.</p>
+                <p>Контрольный ответ — <code>false</code>.</p>
+                <pre><code class="language-typescript">function isValidBrackets(s: string): boolean {
+  const closingToOpening = new Map([
+    [")", "("],
+    ["]", "["],
+    ["}", "{"],
+  ]);
+  const stack: string[] = [];
+
+  for (const bracket of s) {
+    const opening = closingToOpening.get(bracket);
+    if (opening === undefined) {
+      stack.push(bracket);
+    } else if (stack.pop() !== opening) {
+      return false;
+    }
+  }
+
+  return stack.length === 0;
+}</code></pre>
+                <p class="cost">Время <code>O(n)</code> · Память <code>O(n)</code></p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="monotonic-stack" data-level="intermediate" data-use="situational">
+            <h3>Монотонный стек</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Представь ряд столбиков <code>[2,5,3]</code>. Пока читаем 2 и 5, обе высоты могут тянуться вправо. Тройка ниже 5, значит прямоугольник высоты 5 уже нельзя продолжить. Высота 2 всё ещё подходит. Так стек хранит места, для которых правая граница ещё неизвестна.</p>
+              <p>Когда пришло число, которое закрывает несколько ожидающих элементов, снимай их сверху по одному. Индексы показывают ширину участка между границами. Тот же приём находит ближайшую меньшую высоту или число дней до следующего большего значения.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>В монотонном стеке значения упорядочены снизу вверх, например по неубыванию. Каждый индекс добавляется один раз и снимается не более одного раза, поэтому проход обычно занимает <code>O(n)</code> времени и <code>O(n)</code> памяти. Заранее реши, удалять ли равные значения, особенно если считаешь вклад элемента во все отрезки.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="expression-parsing" data-level="intermediate" data-use="situational">
+            <h3>Разбор выражений</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Человеку видно, что <code>12</code> — одно число, а <code>+</code> — операция. Программе сначала нужно разбить строку на такие кусочки. Это токены. Пробелы обычно можно отбросить на этом же шаге.</p>
+              <p>В выражении <code>2 * (3 + 4)</code> сначала считаем сумму в скобках, затем умножаем. Для этого можно держать операции в стеке до тех пор, пока не известны их аргументы. Рекурсивный вариант вызывает тот же разбор изнутри скобок и возвращает число наружу.</p>
+              <p>Стек помогает и со строкой <code>2[a3[b]]</code>. Внутри получаем <code>bbb</code>, затем соединяем с <code>a</code> и дважды повторяем готовый фрагмент.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Лексический разбор отделяет числа, операции и скобки. Синтаксический разбор задаёт, как они собираются в выражение. В наших примерах умножение и деление выполняются до сложения и вычитания. Операции одного приоритета считаются слева направо. Скобки запускают внутренний разбор.</p>
+                <p>При рекурсивном спуске каждый уровень разбора отвечает за свой приоритет. Для выражения длины <var>n</var> хватает <code>O(n)</code> времени и памяти на токены и вызовы. В упражнениях перечислен допустимый синтаксис.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="linked-list" data-level="basic" data-use="common">
+            <h3>Связные списки</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>В списке у каждой карточки есть значение и ссылка на следующую. В цепочке <code>A → B → C</code> карточка <code>A</code> знает только про <code>B</code>. Чтобы добраться до <code>C</code>, нужно пройти через <code>B</code>.</p>
+              <p>Если уже держишь <code>B</code> и хочешь вставить после неё <code>X</code>, дай <code>X</code> ссылку на <code>C</code>, а затем переключи ссылку <code>B</code> на <code>X</code>. Ссылку на <code>C</code> сохрани до переключения. Тот же приём нужен при развороте списка, когда ты последовательно переворачиваешь стрелки.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">В односвязном списке каждый узел хранит значение и ссылку <code>next</code>. Доступ к позиции требует обхода от головы, а имея ссылку на нужный узел, можно изменить его <code>next</code> за <code>O(1)</code>. При перестановке узлов сначала сохрани нужные ссылки, чтобы не потерять хвост. Для обнаружения цикла можно использовать два указателя, двигая один вдвое быстрее другого.</p>
+            </details>
+            <div class="exercise">
+              <h4>Разворот списка</h4>
+              <p>Дана голова односвязного списка без циклов или <code>null</code>. Разверни существующие узлы и верни новую голову.</p>
+              <pre class="example"><code>Список 1 → 2 → 3
+Новый список 3 → 2 → 1</code></pre>
+              <form class="check" data-answer="[0,-2,4]" novalidate hidden>
+                <label for="answer-list"><strong>Самопроверка</strong> · Разверни <code>4 → -2 → 0</code> и запиши значения от новой головы в виде массива.</label>
+                <div class="answer-row"><input id="answer-list" name="answer" type="text" autocomplete="off" spellcheck="false" placeholder="[первое, второе, третье]"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Храни отдельно голову уже развёрнутой части и текущий узел.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>У списка <code>4 → −2 → 0</code> сперва запомни адрес <code>−2</code>. Иначе потеряешь остаток списка, когда уберёшь стрелку от <code>4</code>. Развёрнутая часть пока состоит из <code>4</code>. На следующем шаге цепляем <code>−2</code> перед ней, на последнем — <code>0</code>. <code>previous</code> всё время указывает на начало уже развёрнутой части.</p>
+                <p>Контрольный ответ — <code>[0,-2,4]</code>.</p>
+                <pre><code class="language-typescript">type ListNode = { value: number; next: ListNode | null };
+
+function reverseList(head: ListNode | null): ListNode | null {
+  let previous: ListNode | null = null;
+  let current = head;
+
+  while (current !== null) {
+    const next = current.next;
+    current.next = previous;
+    previous = current;
+    current = next;
+  }
+
+  return previous;
+}</code></pre>
+                <p class="cost">Время <code>O(n)</code> · Память <code>O(1)</code></p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="priority-queue" data-level="intermediate" data-use="common">
+            <h3>Куча и очередь с приоритетом</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Допустим, ты собираешь три лучших результата из потока. Уже пришли <code>4, 9, 2</code>. Когда приходит <code>7</code>, сравнивать его со всей тройкой не нужно. Хватит посмотреть на худший из лучших, то есть <code>2</code>. Меняем 2 на 7, и в тройке остаются 4, 7 и 9.</p>
+              <p>Куча держит нужного кандидата наверху. В минимальной куче наверху самое маленькое значение. В очереди задач наверху можно держать самую срочную задачу. Остальные элементы лежат по правилу «родитель выходит раньше своих детей». Благодаря этому после добавления или удаления приходится менять только один путь в дереве.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>В двоичной куче элементы лежат в массиве. У элемента с индексом <code>i</code> дочерние позиции <code>2i + 1</code> и <code>2i + 2</code>. При вставке новый элемент поднимается к корню. При извлечении корня на его место сначала ставится последний элемент, затем он спускается вниз.</p>
+                <p>Вершину кучи можно посмотреть за <code>O(1)</code>. Вставка и извлечение занимают <code>O(log n)</code>, где <var>n</var> — текущий размер кучи. Для потока из <var>n</var> элементов топ‑<var>k</var> можно поддерживать за <code>O(n log(k + 1))</code>, оставляя в куче только <var>k</var> кандидатов.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="lru-cache" data-level="intermediate" data-use="situational">
+            <h3>Кэш недавних элементов (LRU)</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>В редакторе помещаются два документа. Ты открыл <code>A</code>, потом <code>B</code>, затем снова <code>A</code>. Теперь <code>A</code> — самый недавний, а <code>B</code> давно не трогали. Если открыть <code>C</code>, место освобождает <code>B</code>. Так работает кэш LRU, который убирает запись с самым давним обращением.</p>
+              <p>Представь ряд карточек от новой к старой. Обращение переносит карточку в начало, а переполнение убирает последнюю. Чтобы быстро взять карточку из середины, храни её адрес в <code>Map</code>. У самой карточки есть две ссылки, поэтому соседей можно соединить сразу после её переноса.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>LRU расшифровывается как <i>least recently used</i>. У двусвязного списка отдельно хранятся ссылки на первый и последний узлы. <code>Map</code> хранит для каждого ключа ссылку на его узел. Чтение и обновление существующей записи меняют её давность.</p>
+                <p>Поиск через <code>Map</code> занимает в среднем <code>O(1)</code> в модели хеш-таблицы. Перенос и удаление известных узлов требуют <code>O(1)</code> перестановок ссылок. Кэш вместимости <var>k</var> использует <code>O(k)</code> памяти.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="data-structure-design" data-level="intermediate" data-use="common">
+            <h3>Проектирование структур данных</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Начни с действий, которые должен выполнять код. Если стек должен сразу отдавать минимум, сохрани минимум рядом с каждым добавленным числом. Тогда после удаления вершины увидишь минимум, который действовал до неё.</p>
+              <p>Если нужно искать настройку на определённую дату, <code>Map</code> находит её историю. Внутри истории даты уже по порядку, поэтому бинарный поиск быстро находит последнюю версию не позже нужного момента. Две простые структуры решают разные части одной задачи.</p>
+              <p>Для поиска по текстам можно сохранить обратный указатель «слово → документы». Для повторного вычисления пригодится похожая идея «аргумент → готовый ответ», то есть мемоизация.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Изобрази состояние после двух-трёх операций и укажи правило, которое должно оставаться верным. Например, если массив хранит значения, а словарь их позиции, после обмена двух элементов нужно исправить обе позиции. Оцени отдельно запись, чтение и память для выбранного набора операций.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="bit-operations" data-level="intermediate" data-use="situational">
+            <h3>Битовые операции</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Представь четыре переключателя. Число <code>0101</code> хранит два включённых: с индексами 0 и 2, если считать справа. Можно включать, выключать и проверять один переключатель, сохраняя весь набор в одном числе.</p>
+              <p>Операция XOR оставляет единицу там, где два сравниваемых бита различаются. Число, соединённое через XOR с собой, даёт ноль. Поэтому в массиве <code>[4,7,4]</code> две четвёрки гасят друг друга и остаётся 7.</p>
+              <p>Маска — число для выбора отдельных битов. Чтобы проверить третий переключатель справа, наложи маску <code>0100</code> через <code>&amp;</code>. Если результат ненулевой, нужный переключатель включён.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p><code>&amp;</code> оставляет общие единицы, <code>|</code> включает единицы из обеих масок, <code>^</code> объединяет различия. <code>1 &lt;&lt; i</code> создаёт маску бита <code>i</code> для индексов от 0 до 31.</p>
+                <p>Побитовые операции над <code>number</code> в JavaScript работают с 32 битами. Чтобы прочитать результат как неотрицательное 32-битное число, используй <code>&gt;&gt;&gt; 0</code>. Это особенно заметно при включении старшего бита.</p>
+              </div>
+            </details>
+          </section>
+        </section>
+
+        <section class="module" id="search-and-sort" aria-labelledby="search-and-sort-title">
+          <header class="module-header">
+            <h2 id="search-and-sort-title">Поиск, сортировка и строки</h2>
+            <p>Потренируйся двигать границы, выбирать нужный элемент и искать совпадения.</p>
+            <ul class="module-links">
+              <li><a href="#sliding-window">Два указателя и скользящее окно</a></li>
+              <li><a href="#sorted-two-pointers">Два указателя после сортировки</a></li>
+              <li><a href="#index-placement">Индексы как память</a></li>
+              <li><a href="#monotonic-queue">Монотонная очередь</a></li>
+              <li><a href="#difference-array">Массив разностей</a></li>
+              <li><a href="#fenwick-tree">Дерево Фенвика</a></li>
+              <li><a href="#segment-tree">Дерево отрезков</a></li>
+              <li><a href="#binary-search">Бинарный поиск</a></li>
+              <li><a href="#binary-search-answer">Бинарный поиск по ответу</a></li>
+              <li><a href="#intervals">Сортировка и интервалы</a></li>
+              <li><a href="#sorting-selection">Сортировка и выбор</a></li>
+              <li><a href="#string-matching">Поиск подстрок</a></li>
+              <li><a href="#rolling-hash">Скользящий хеш и Рабин — Карп</a></li>
+              <li><a href="#palindromes">Поиск палиндромов</a></li>
+              <li><a href="#trie">Префиксное дерево (trie)</a></li>
+              <li><a href="#data-compression">Сжатие строк и код Хаффмана</a></li>
+            </ul>
+          </header>
+
+          <section class="chapter" id="sliding-window" data-level="intermediate" data-use="common">
+            <h3>Два указателя и скользящее окно</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p><strong>Два указателя.</strong> В отсортированном массиве <code>[1,3,5,8]</code> ищем пару с суммой 8. Начинаем с краёв. <code>1 + 8</code> слишком много, поэтому отодвигаемся от 8. <code>1 + 5</code> мало, поэтому отодвигаемся от 1. Получаем <code>3 + 5</code>.</p>
+              <p><strong>Скользящее окно.</strong> У окна размером 2 в <code>[2,5,1]</code> первая сумма равна 7. Сдвинь окно на одну позицию: вычти ушедшую <code>2</code> и прибавь вошедшую <code>1</code>. Получишь 6 без пересчёта всего окна. У окна переменного размера можно двигать левую границу, пока внутри снова не выполнится условие.</p>
+              <p><strong>Префиксные суммы.</strong> Заранее запиши, сколько набралось после каждого числа. Для <code>[2,5,1]</code> это <code>[0,2,7,8]</code>. Чтобы сложить последние два числа, из итога 8 вычти 2, накопленную до них.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">Два указателя удобно двигать по отсортированному массиву с разных концов. Скользящее окно использует указатели как границы непрерывного отрезка. Расширяй правую границу, а левую сдвигай, когда условие окна нарушено. Если задача спрашивает суммы многих произвольных отрезков, используй префиксные суммы. При <code>prefix[0] = 0</code> сумма на полуинтервале <code>[l, r)</code> равна <code>prefix[r] - prefix[l]</code>.</p>
+            </details>
+            <div class="exercise">
+              <h4>Самая длинная подстрока без повторов</h4>
+              <p>Дана строка из ASCII-символов. Верни длину самой длинной непрерывной подстроки, в которой все символы различны. Для пустой строки верни <code>0</code>.</p>
+              <pre class="example"><code>s = "abcabcbb"
+Ответ 3, подходит "abc"</code></pre>
+              <form class="check" data-answer="2" novalidate hidden>
+                <label for="answer-window"><strong>Самопроверка</strong> · Какова максимальная длина для <code>"abba"</code>?</label>
+                <div class="answer-row"><input id="answer-window" name="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Длина"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Храни последнюю позицию каждого символа. Что делать, если повтор уже оказался слева от окна?</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>Берём <code>a</code>, затем <code>ab</code>. Следующая <code>b</code> повторяется, поэтому отрезаем всё до неё и оставляем в окне только вторую <code>b</code>. Последнюю <code>a</code> можно добавить сразу. Первая <code>a</code> уже вне окна. Самые длинные окна без повторов — <code>ab</code> и <code>ba</code>.</p>
+                <p>Контрольный ответ — <code>2</code>.</p>
+                <pre><code class="language-typescript">function longestUniqueSubstring(s: string): number {
+  const lastSeen = new Map&lt;string, number&gt;();
+  let left = 0;
+  let best = 0;
+
+  for (let right = 0; right &lt; s.length; right++) {
+    const previous = lastSeen.get(s[right]);
+    if (previous !== undefined &amp;&amp; previous &gt;= left) {
+      left = previous + 1;
+    }
+    lastSeen.set(s[right], right);
+    best = Math.max(best, right - left + 1);
+  }
+
+  return best;
+}</code></pre>
+                <p class="cost">Время <code>O(n)</code> в среднем · Память <code>O(k)</code>, где <var>k</var> — число разных символов, для ASCII не больше 128</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="sorted-two-pointers" data-level="intermediate" data-use="common">
+            <h3>Два указателя после сортировки</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>В <code>[1,3,5,8]</code> нужно найти пару с суммой 8. Берём края: 1 + 8 слишком много, поэтому двигаем правый край. Затем 1 + 5 слишком мало, поэтому двигаем левый. Получаем 3 + 5. Это работает, потому что после сортировки сдвиг в одну сторону предсказуемо меняет сумму.</p>
+              <p>Для тройки сначала выбери одно число, затем тем же способом найди пару среди оставшихся. Если соседние значения равны, не начинай поиск заново с того же значения. Так одинаковые тройки не повторятся.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>После сортировки поиск пары занимает <code>O(n)</code>, а после фиксации каждого первого элемента поиск троек занимает <code>O(n²)</code>. При изменении массива на месте важно не перезаписать непрочитанные значения. Например, слияние в буфер с запасом места проще вести справа налево.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="index-placement" data-level="intermediate" data-use="situational">
+            <h3>Индексы как память</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Представь четыре ячейки с номерами 1, 2, 3 и 4. Если число 3 лежит в чужой ячейке, поменяй его с тем, кто занимает третью. Снова проверь число, которое пришло на освободившееся место. Когда перестановки закончатся, ячейка без своего числа подскажет пропуск.</p>
+              <p>При повторах проверь ячейку назначения перед обменом. Если там уже лежит такое же число, обмен местами ничего не даст. А значения вне нужного диапазона можно пропускать.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Нас интересуют только числа от 1 до <var>n</var>. Если все на месте, первое отсутствующее положительное равно <code>n + 1</code>. Каждый полезный обмен размещает на своём месте хотя бы одно число, поэтому суммарное время <code>O(n)</code>, хотя внутри прохода есть цикл.</p>
+                <p>Для дополнительной памяти хватит нескольких переменных. Цена этого приёма — изменение входного массива. Если вход нужно сохранить, учитывай копию в оценке памяти.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="monotonic-queue" data-level="advanced" data-use="situational">
+            <h3>Монотонная очередь</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Найди максимумы окон из двух чисел в <code>[3,1,4,2]</code>. Для первых двух максимум 3. Когда приходит 4, прежняя 1 больше не пригодится: справа появился больший кандидат, который ещё и позже уйдёт из окна. Следующие два максимума равны 4.</p>
+              <p>Храним только тех, кто ещё может стать максимумом. С начала очереди удаляем индексы, ушедшие из окна. С конца удаляем более слабых кандидатов, которых вытесняет новый. В начале всё время стоит лучший из оставшихся. Для минимума меняем направление сравнения.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Монотонная очередь хранит индексы в порядке появления, а значения этих элементов идут от лучших к худшим. Индексы важны при одинаковых значениях, потому что одинаковые числа выходят из окна в разное время.</p>
+                <p>Каждый индекс добавляется один раз и удаляется не более одного раза. Поэтому весь проход занимает <code>O(n)</code>, даже если на одном шаге удаляется несколько индексов. В учебном коде голову очереди двигает индекс, чтобы не использовать <code>shift()</code>. Физический массив может хранить уже отброшенные позиции до конца прохода.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="difference-array" data-level="intermediate" data-use="situational">
+            <h3>Массив разностей</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Бронь с двух до пяти часов добавляет одну занятую переговорную в трёх ячейках. Можно записать только <code>+1</code> в час 2 и <code>−1</code> в час 5. При проходе по часам держи текущую сумму изменений. Она будет на единицу выше ровно там, где действует бронь.</p>
+              <p>У другой брони тоже две отметки. Сложи отметки для каждого часа и один раз пройди по шкале времени. Если нагрузка меняется редко, сохрани события в <code>Map</code> и отсортируй их по времени.</p>
+              <p>На сетке у прямоугольного изменения четыре угла. Прибавка начинается в верхнем левом, две соседние границы её останавливают, а дальний угол исправляет двойное вычитание.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Для прибавки <code>delta</code> на полуинтервале <code>[l,r)</code> достаточно изменить два элемента разностей. Значения восстанавливаются префиксной суммой. Для <var>q</var> заранее известных обновлений массива длины <var>n</var> сумма работы <code>O(n + q)</code>.</p>
+                <p>В сетке восстановление использует суммы сверху и слева. Их общий участок вычитается, потому что иначе он посчитается дважды.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="fenwick-tree" data-level="advanced" data-use="specialized">
+            <h3>Дерево Фенвика</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Сумма первых семи измерений складывается из нескольких готовых блоков. Сначала берём последнее измерение, потом два предыдущих, потом четыре оставшихся. Достаточно прочитать три сохранённые суммы блоков.</p>
+              <p>Дерево Фенвика хранит такие блоки для всех границ. Если изменилось одно измерение, поправь только те блоки, которым оно принадлежит. Например, после исправления одного часа в таблице выручки можно быстро узнать новый итог за выбранные часы.</p>
+              <p>Чтобы получить сумму от 3 до 7, вычти сумму первых трёх измерений из суммы первых семи. В задачах мы считаем позиции от нуля, а правую границу диапазона исключаем.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Внутри дерева индексация с единицы. Выражение <code>i &amp; -i</code> даёт длину блока, заканчивающегося в позиции <code>i</code>. При чтении префикса вычитаем эту длину и переходим к следующему блоку слева. При изменении прибавляем её и попадаем в следующий охватывающий блок.</p>
+                <p>Обновление одной позиции и префиксная сумма занимают <code>O(log(n + 1))</code>, память <code>O(n)</code>. Для замены значения с <code>old</code> на <code>value</code> передавай в дерево разницу <code>value − old</code>.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="segment-tree" data-level="advanced" data-use="specialized">
+            <h3>Дерево отрезков</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Представь, что над массивом стоят коробочки. Нижние хранят отдельные числа, каждая следующая — минимум двух коробочек под ней. Когда исправилось одно число, пересчитай только коробочки на пути к вершине.</p>
+              <p>Чтобы узнать минимум в середине массива, собери ответ из нескольких коробочек, целиком входящих в запрос. Тот же способ работает для максимумов, сумм и пар вроде «минимум и число его появлений». Нужно только правило, как объединить ответы двух половин.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Соседние отрезки можно объединять ассоциативной операцией. Построение занимает <code>O(n)</code>, запрос и изменение одной позиции — <code>O(log(n + 1))</code>. Для обновления всего диапазона можно хранить отложенную прибавку в узле и переносить её детям при спуске.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="binary-search" data-level="basic" data-use="common">
+            <h3>Бинарный поиск</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Представь ценники по возрастанию <code>[2,6,6,9]</code>. Нужен первый ценник от 6. Смотрим в середину, на <code>6</code> с индексом 2. Он подходит, но слева может быть такой же. Поэтому оставляем его как запасной ответ и продолжаем поиск слева.</p>
+              <p>Когда в середине попадается цена меньше 6, все цены слева от неё тоже слишком маленькие. Их можно отбросить одной проверкой. Границы сходятся на индексе 1. Если все цены меньше цели, границы сойдутся уже за последним элементом.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">Бинарный поиск находит границу, если в массиве все значения, для которых условие ложно, стоят перед теми, для которых оно истинно. В отсортированном массиве так работает условие <code>nums[i] &gt;= target</code>. Проверяй середину и исключай примерно половину оставшихся элементов.</p>
+            </details>
+            <div class="exercise">
+              <h4>Первая позиция не меньше цели</h4>
+              <p>Дан массив чисел, отсортированный по неубыванию. Верни индекс первого элемента, который больше либо равен цели. Если такого элемента нет, верни длину массива.</p>
+              <pre class="example"><code>nums = [1, 3, 5, 5, 9], target = 5
+Ответ 2</code></pre>
+              <form class="check" data-answer="1" novalidate hidden>
+                <label for="answer-binary"><strong>Самопроверка</strong> · Какой индекс получится для <code>[1, 4, 4, 4, 9]</code> при цели <code>4</code>?</label>
+                <div class="answer-row"><input id="answer-binary" name="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Индекс"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Если середина подходит, запомни её как правую границу и продолжи поиск левее.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>Проверяем индекс <code>2</code>, видим <code>4</code> и переносим правую границу в эту позицию. Слева проверяем индекс <code>1</code>. Там тоже <code>4</code>, поэтому снова сдвигаем правую границу. На индексе <code>0</code> стоит <code>1</code>, значит двигаем левую границу на <code>1</code>. Обе границы сходятся на первой четвёрке.</p>
+                <p>Контрольный ответ — <code>1</code>.</p>
+                <pre><code class="language-typescript">function lowerBound(nums: number[], target: number): number {
+  let left = 0;
+  let right = nums.length;
+
+  while (left &lt; right) {
+    const mid = left + Math.floor((right - left) / 2);
+    if (nums[mid] &lt; target) {
+      left = mid + 1;
+    } else {
+      right = mid;
+    }
+  }
+
+  return left;
+}</code></pre>
+                <p class="cost">Время <code>O(log n)</code> · Память <code>O(1)</code></p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="binary-search-answer" data-level="intermediate" data-use="common">
+            <h3>Бинарный поиск по ответу</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Ты хочешь обработать несколько файлов за пять запусков. В каждом запуске можно взять часть только одного файла. Если размер пакета 3, для файлов размеров <code>[3,8,6]</code> понадобятся <code>1 + 3 + 2 = 6</code> запусков. При размере 4 хватает <code>1 + 2 + 2 = 5</code>.</p>
+              <p>Увеличение размера пакета не увеличит число запусков. Значит все варианты до границы не подходят, а с границы подходят. Выбирай середину диапазона размеров, проверяй её и отбрасывай половину. Порядок исходных файлов здесь не важен для самого поиска.</p>
+              <p>Бывает и обратная задача. Если выбираешь места для датчиков, маленький зазор выдержать легко, а большой сложнее. Тогда нужна последняя подходящая граница.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Критерий должен быть монотонным. Для минимума ищем первый допустимый ответ, для максимума — последний. Сначала найди конечные границы и посчитай, сколько стоит одна проверка. Для диапазона из <var>U</var> целых ответов и проверки за <var>T</var> шагов получится <code>O(T · log(U + 1))</code> поверх подготовки.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="intervals" data-level="intermediate" data-use="common">
+            <h3>Сортировка и интервалы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p><strong>Объединение интервалов.</strong> Есть брони <code>[5,7]</code>, <code>[1,3]</code> и <code>[2,4]</code>. Сначала разложи их по времени начала. Тогда сразу видно, что <code>[2,4]</code> начинается внутри <code>[1,3]</code>, и две брони сливаются в <code>[1,4]</code>. Между 4 и 5 есть разрыв, поэтому <code>[5,7]</code> остаётся отдельно.</p>
+              <p><strong>Сортировка слиянием (merge sort).</strong> Чтобы упорядочить <code>[5,1,4,2]</code>, разбей его на две половины. Когда половины стали <code>[1,5]</code> и <code>[2,4]</code>, бери в результат меньший из двух первых оставшихся элементов. Получится <code>[1,2,4,5]</code>. Тем же способом сначала сортируются маленькие половины.</p>
+              <p><strong>Выбор встреч.</strong> Если цель — провести побольше встреч, выбирай ближайшую к завершению. Встреча <code>[1,2)</code> оставляет место встрече <code>[2,3)</code>, а одна длинная <code>[0,10)</code> заняла бы время обеих.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">Сортировка часто превращает перебор пар в один проход. Если упорядочить интервалы по началу, каждый новый интервал достаточно сравнить с последним интервалом результата. <strong>Сортировка слиянием (merge sort)</strong> делит массив пополам, сортирует половины и сливает их двумя указателями за линейное время на каждом уровне. Получается <code>O(n log n)</code> времени и <code>O(n)</code> дополнительной памяти в реализации с общим буфером.</p>
+            </details>
+            <div class="exercise">
+              <h4>Слияние интервалов</h4>
+              <p>Дан массив замкнутых интервалов <code>[start, end]</code>, где <code>start &lt;= end</code>. Объедини пересекающиеся интервалы и верни результат по возрастанию начала. Интервалы с общей границей тоже объединяются.</p>
+              <pre class="example"><code>intervals = [[5, 7], [1, 3], [2, 4]]
+Ответ [[1, 4], [5, 7]]</code></pre>
+              <form class="check" data-answer="[[1,8],[9,10]]" novalidate hidden>
+                <label for="answer-intervals"><strong>Самопроверка</strong> · Что получится из <code>[[9,10], [1,4], [4,6], [5,8]]</code>?</label>
+                <div class="answer-row"><input id="answer-intervals" name="answer" type="text" autocomplete="off" spellcheck="false" placeholder="[[начало, конец], …]"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Если начало нового интервала больше конца последнего, начинается отдельный интервал.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>После сортировки первым идёт <code>[1,4]</code>. У <code>[4,6]</code> с ним общая точка <code>4</code>, поэтому продлеваем до <code>[1,6]</code>. Следующий <code>[5,8]</code> начинается внутри, и правый конец сдвигается до <code>8</code>. Интервал <code>[9,10]</code> начинается после <code>8</code>, поэтому добавляем его отдельно. Копия для сортировки и новые пары позволяют сохранить входные данные.</p>
+                <p>Контрольный ответ — <code>[[1,8],[9,10]]</code>.</p>
+                <pre><code class="language-typescript">type Interval = [number, number];
+
+function mergeIntervals(intervals: Interval[]): Interval[] {
+  const sorted = [...intervals].sort((a, b) =&gt; a[0] - b[0]);
+  const merged: Interval[] = [];
+
+  for (const [start, end] of sorted) {
+    const last = merged[merged.length - 1];
+    if (last === undefined || start &gt; last[1]) {
+      merged.push([start, end]);
+    } else {
+      last[1] = Math.max(last[1], end);
+    }
+  }
+
+  return merged;
+}</code></pre>
+                <p class="cost">Обычно время <code>O(n log n)</code> из-за сортировки · Копия и результат занимают <code>O(n)</code>. Сложность встроенной <code>sort</code> зависит от движка.</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="sorting-selection" data-level="intermediate" data-use="common">
+            <h3>Сортировка и выбор</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p><strong>Сортировка вставками (insertion sort).</strong> Представь, что раскладываешь карты в руке. Слева они уже по порядку, справа приходит ещё одна. В <code>[2,4,3]</code> для тройки достаточно сдвинуть четвёрку вправо. Двойку оставляем на месте.</p>
+              <p><strong>Быстрая сортировка (quicksort).</strong> Возьми опорное число, например 4. Разложи <code>[6,4,1,5]</code> на то, что меньше 4, саму 4 и то, что больше. Между группами порядок уже понятен. Остаётся разобраться внутри каждой. Для <strong>быстрого выбора (quickselect)</strong> продолжай только в нужной группе. Если просишь самое маленькое число, разбирать группу с 5 и 6 уже не нужно.</p>
+              <p><strong>Сортировка кучей (heapsort).</strong> Разложи числа по уровням дерева так, чтобы каждый родитель был не меньше детей. Тогда наверху всегда максимум. Поставь его в конец массива, восстанови правило дерева для оставшихся чисел и повтори.</p>
+              <p><strong>Поразрядная сортировка (radix sort).</strong> Разложи числа <code>[21,3,12]</code> по последней цифре и собери корзины от 0 до 9. Получишь <code>[21,12,3]</code>. Теперь повтори для десятков, считая, что у 3 десятков ноль. Итог — <code>[3,12,21]</code>.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p><strong>Сортировка вставками (insertion sort)</strong> расширяет упорядоченный префикс. Она делает <code>Θ(n²)</code> работы на обратном порядке, зато проходит уже отсортированный массив за <code>Θ(n)</code>. Стабильная сортировка сохраняет исходный порядок элементов с равным ключом.</p>
+                <p><strong>Быстрая сортировка (quicksort, «квиксорт»)</strong> делит массив относительно опорного элемента, затем сортирует обе части. Сбалансированное деление даёт <code>Θ(n log n)</code> работы, последовательное выделение одного элемента даёт <code>Θ(n²)</code>. <strong>Быстрый выбор (quickselect)</strong> ищет один элемент по рангу и продолжает работу только в части с нужным индексом. Случайный выбор опоры даёт ожидаемое линейное время.</p>
+                <p><strong>Пирамидальная сортировка (heapsort)</strong>, или сортировка кучей, сначала строит максимальную двоичную кучу за <code>O(n)</code>, затем ставит максимумы на место. Извлечение очередного максимума занимает <code>O(log n)</code>.</p>
+                <p><strong>Поразрядная сортировка (radix sort)</strong> проходит по цифрам, сохраняя порядок внутри каждой группы. Её время зависит от числа разрядов и основания.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="string-matching" data-level="intermediate" data-use="situational">
+            <h3>Поиск подстрок</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p><strong>Прямой поиск.</strong> Хочешь найти <code>aba</code> в <code>ababa</code>. Примеряй шаблон с каждой позиции подряд. Совпадения начнутся в позициях 0 и 2. Если после первого совпадения прыгнуть сразу на длину шаблона, второе пропустишь.</p>
+              <p><strong>КМП.</strong> Пусть ищем <code>ababac</code> и уже совпало <code>ababa</code>. Следующая буква оказалась <code>b</code>, а мы ждали <code>c</code>. Начать заново можно с последних трёх букв <code>aba</code>, потому что они уже совпадают с началом шаблона. Таблица КМП даёт эту длину заранее, и возвращаться по тексту не приходится.</p>
+              <p><strong>Поиск по Хорспулу.</strong> Сравнивай с конца окна. Если ищешь <code>CAT</code>, а в конце окна стоит <code>G</code>, этот символ вообще не может быть частью совпадения. Можно сдвинуться на три позиции и проверять следующее окно.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Прямой поиск сравнивает шаблон с текстом в каждой позиции. На повторяющихся строках число сравнений может достигать <code>Θ(nm)</code>, где <var>n</var> — длина текста, <var>m</var> — длина шаблона.</p>
+                <p>Кнут — Моррис — Пратт (КМП) хранит длину уже совпавшего начала шаблона. При несовпадении он использует префикс-функцию, которая для каждой позиции хранит длину самого длинного собственного префикса, совпадающего с суффиксом. Индекс текста движется вперёд. Поиск и подготовка вместе занимают <code>O(n + m)</code>.</p>
+                <p>Методы семейства Бойера — Мура смотрят на окно справа. Упрощённый алгоритм Хорспула выбирает сдвиг по символу в конце окна. Для поиска с опечатками попробуй <a href="#dynamic-programming">расстояние редактирования</a>.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="rolling-hash" data-level="advanced" data-use="specialized">
+            <h3>Скользящий хеш и Рабин — Карп</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Во фрагментах <code>abcd</code> и <code>bcde</code> три общие буквы. Вместо пересчёта числовой подписи заново можно вычесть вклад ушедшей <code>a</code>, сдвинуть остальные позиции и добавить <code>e</code>. Так работает скользящий хеш.</p>
+              <p>Представь, что хеш — номер ящика. Разные строки иногда попадают в один ящик, потому что номеров ограниченное число. Хеш быстро находит кандидатов, а сравнение исходных букв подтверждает совпадение.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>В полиномиальном хеше символы превращаются в числа, к их позиции применяется степень основания. Чтобы удержать результат в заданном диапазоне, берём остаток. По массивам префиксов и степеней можно получить хеш фрагмента за <code>O(1)</code> после подготовки <code>O(n)</code>.</p>
+                <p>У Рабина — Карпа проход по окнам линейный. Когда нужен точный ответ, добавляется стоимость проверки букв для каждого кандидата с тем же хешем. Она может вырасти на входе с множеством совпадений или коллизий.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="palindromes" data-level="intermediate" data-use="situational">
+            <h3>Поиск палиндромов</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Палиндром одинаково читается в обе стороны. У <code>aba</code> центр на букве <code>b</code>, а у <code>abba</code> между двумя <code>b</code>. Начни с любого центра и сравни соседние буквы слева и справа. Пока они совпадают, расширяй границы по одному шагу.</p>
+              <p>В строке <code>zabbay</code> центр между двумя <code>b</code> сначала даёт <code>bb</code>, затем <code>abba</code>. Следующая пара <code>z</code> и <code>y</code> различается, поэтому останавливаемся. Для поиска самого длинного фрагмента проверяем оба типа центра в каждой позиции.</p>
+              <p>Если нужно разрезать строку на симметричные куски, сначала отметь все палиндромы, затем подбери разбиение с минимальным числом разрезов.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Расширение от центра занимает <code>O(n²)</code> времени в худшем случае и <code>O(1)</code> дополнительной памяти без результата. Алгоритм Манакера ускоряет проход до <code>O(n)</code>. Внутри уже известного палиндрома он начинает с радиуса зеркального центра, ограниченного правой границей. Пары, уже гарантированные симметрией, повторно сравнивать не нужно.</p>
+                <p>Для разбиения можно хранить, является ли отрезок палиндромом, и наименьшее число частей для каждого начала строки. Для табличного решения нужно <code>O(n²)</code> времени и памяти.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="trie" data-level="intermediate" data-use="situational">
+            <h3>Префиксное дерево (trie)</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>У слов «код», «кот» и «кофе» одинаковое начало «ко». Вместо трёх копий можно провести одну цепочку <code>к → о</code>, а затем разделить её на ветки <code>д</code>, <code>т</code> и <code>ф → е</code>. Если пользователь ввёл «ко», доходим до общей точки и читаем только слова под ней.</p>
+              <p>На конце записанного слова ставим отметку. Без неё цепочка «ко» говорит, что с этих букв начинаются какие-то слова. Если в словарь добавить само «ко», оно получит свою отметку в той же точке. Так различаем точный поиск слова и поиск по началу.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>В узле префиксного дерева хранятся переходы по буквам и признак конца слова. Чтобы проверить ключ длины <var>m</var>, проходим не более <var>m</var> переходов. Ожидаемое время поиска — <code>O(m)</code> при хранении переходов в хеш-таблице.</p>
+                <p>Автодополнение сначала проходит по префиксу, затем обходит только его ветку. Стоимость зависит от числа посещённых узлов и длины собранных подсказок. Ограничение числа подсказок позволяет остановиться, когда нужные слова уже найдены.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="data-compression" data-level="advanced" data-use="specialized">
+            <h3>Сжатие строк и код Хаффмана</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Строку <code>aaabb</code> можно записать как пары <code>(a,3)</code> и <code>(b,2)</code>. Это кодирование серий. Оно помогает при длинных повторах, а для строки с разными буквами служебные счётчики могут занять больше места.</p>
+              <p>Хаффман использует частоты. Частые символы получают более короткие битовые коды. Сначала соедини два самых редких символа или поддерева, затем верни их общий вес в очередь. Биты 0 и 1 отмечают повороты в дереве. Код можно читать без разделителей, потому что символы находятся только на листьях.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Код Хаффмана оптимален среди двоичных префиксных кодов для заданных частот. Построение дерева для <var>k</var> разных символов занимает <code>O(k log(k + 1))</code> с кучей. Для хранения файла нужно учитывать и данные, и описание кода. Формат сжатия в упражнениях учебный.</p>
+              </div>
+            </details>
+          </section>
+        </section>
+
+        <section class="module" id="graph-and-design" aria-labelledby="graph-and-design-title">
+          <header class="module-header">
+            <h2 id="graph-and-design-title">Графы и способы решения</h2>
+            <p>Моделируй связи, ищи маршруты и разбивай задачу на подзадачи.</p>
+            <ul class="module-links">
+              <li><a href="#graphs">Деревья, графы и обходы</a></li>
+              <li><a href="#binary-trees">Двоичные деревья</a></li>
+              <li><a href="#binary-search-tree">Двоичное дерево поиска (BST)</a></li>
+              <li><a href="#bfs-variants">Варианты поиска в ширину (BFS)</a></li>
+              <li><a href="#graph-connectivity">Циклы и компоненты графа</a></li>
+              <li><a href="#weighted-graphs">Взвешенные графы</a></li>
+              <li><a href="#astar">Поиск маршрута A*</a></li>
+              <li><a href="#constrained-paths">Кратчайшие пути с ограничениями</a></li>
+              <li><a href="#greedy">Жадные алгоритмы</a></li>
+              <li><a href="#scheduling-decisions">Планирование и выбор при неполной информации</a></li>
+              <li><a href="#random-sampling">Случайное перемешивание и выборка</a></li>
+              <li><a href="#dynamic-programming">Динамическое программирование</a></li>
+              <li><a href="#kadane">Алгоритм Кадане и суммы отрезков</a></li>
+              <li><a href="#subsequence-dp">Подпоследовательности и динамика</a></li>
+              <li><a href="#backtracking">Бэктрекинг</a></li>
+            </ul>
+          </header>
+
+          <section class="chapter" id="graphs" data-level="basic" data-use="common">
+            <h3>Деревья, графы и обходы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Граф — это список объектов и связей между ними. Например, из страницы <code>A</code> можно открыть <code>B</code> и <code>C</code>, а из <code>B</code> — <code>D</code>. Страницы здесь называют вершинами, а ссылки — рёбрами.</p>
+              <p><strong>Поиск в глубину (DFS)</strong> идёт по одной ветке до конца: <code>A → B → D</code>, потом возвращается проверить <code>C</code>. <strong>Поиск в ширину (BFS)</strong> сперва проверит всех соседей <code>A</code>, то есть <code>B</code> и <code>C</code>, и только потом дойдёт до <code>D</code>. Если каждый переход стоит один шаг, BFS сначала находит самые короткие пути.</p>
+              <p>Помечай посещённые объекты. Если <code>D</code> тоже ведёт на <code>A</code>, пометка не даст ходить по кругу. При подсчёте островов то же правило помогает целиком обойти одну группу клеток и больше её не считать.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">DFS идёт в глубину через стек или рекурсию. У двоичного дерева так можно посчитать глубину, решив задачу для каждого ребёнка. BFS обходит по слоям через очередь и даёт кратчайшие расстояния в графе без весов. В графе помечай вершину посещённой при добавлении в стек или очередь, чтобы не добавить её повторно. Обход по спискам смежности занимает <code>O(V + E)</code>, где <var>V</var> — вершины, <var>E</var> — рёбра.</p>
+            </details>
+            <div class="exercise">
+              <h4>Число островов</h4>
+              <p>Дана прямоугольная матрица из нулей и единиц. Остров — группа единиц, связанных по вертикали или горизонтали. Посчитай острова. Диагональ не соединяет клетки.</p>
+              <pre class="example"><code>grid = [[1, 1, 0],
+        [0, 0, 1]]
+Ответ 2</code></pre>
+              <form class="check" data-answer="3" novalidate hidden>
+                <label for="answer-graphs"><strong>Самопроверка</strong> · Сколько островов в <code>[[1,0,1], [1,0,0], [0,1,1]]</code>?</label>
+                <div class="answer-row"><input id="answer-graphs" name="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Число островов"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Нашёл новую единицу — обойди и пометь весь её остров. Продолжи просматривать матрицу.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>Начни с верхней левой единицы. Из неё можно спуститься на клетку ниже. Помечаем обе и засчитываем один остров. Верхняя правая единица образует второй остров. Две соседние единицы в нижней строке образуют третий. Для каждого острова стек хранит клетки, чьих соседей ещё предстоит проверить. Клетку помечаем сразу при добавлении в стек, чтобы не добавить её снова.</p>
+                <p>Контрольный ответ — <code>3</code>.</p>
+                <pre><code class="language-typescript">function countIslands(grid: number[][]): number {
+  if (grid.length === 0 || grid[0].length === 0) return 0;
+
+  const cells = grid.map(row =&gt; row.slice());
+  const rows = cells.length;
+  const cols = cells[0].length;
+  const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  let islands = 0;
+
+  for (let row = 0; row &lt; rows; row++) {
+    for (let col = 0; col &lt; cols; col++) {
+      if (cells[row][col] !== 1) continue;
+
+      islands++;
+      cells[row][col] = 0;
+      const stack: [number, number][] = [[row, col]];
+
+      while (stack.length &gt; 0) {
+        const [r, c] = stack.pop()!;
+        for (const [dr, dc] of directions) {
+          const nextRow = r + dr;
+          const nextCol = c + dc;
+          if (cells[nextRow]?.[nextCol] !== 1) continue;
+          cells[nextRow][nextCol] = 0;
+          stack.push([nextRow, nextCol]);
+        }
+      }
+    }
+  }
+
+  return islands;
+}</code></pre>
+                <p class="cost">Время и память <code>O(rows × cols)</code> с учётом копии матрицы и стека.</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="binary-trees" data-level="intermediate" data-use="common">
+            <h3>Двоичные деревья</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Представь дерево папок, где у каждой папки может быть до двух дочерних. Значения могут стоять в любом порядке. Если ищешь путь между двумя папками, сначала поднимись до ближайшей общей папки, затем спустись к другой. Общая папка и есть ближайший общий предок.</p>
+              <p>Для самой длинной тропы спроси у каждой ветки, как глубоко она уходит. Если слева можно пройти два ребра, а справа три, через этот узел проходит путь длиной пять. Проверь так каждый узел: самый длинный путь может целиком лежать внутри одной ветки.</p>
+              <p>При записи дерева полезно сохранять пустые места. Если написать только «5, 8», нельзя понять, был 8 слева или справа от 5. Поэтому после каждого узла записываем левую и правую ветви, а для пустой ставим <code>#</code>.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Двоичное дерево допускает до двух детей на узел. Для большинства задач хватает обхода, который обрабатывает один узел и объединяет результаты ветвей. Время такого обхода <code>O(n)</code>, память рекурсивного стека <code>O(h)</code> для высоты <var>h</var>.</p>
+                <p>В задачах узел записан как <code>[значение, левая ветвь, правая ветвь]</code>. Диаметр измеряем количеством рёбер, а обход для сериализации идёт в порядке «узел, левая ветвь, правая ветвь».</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="binary-search-tree" data-level="intermediate" data-use="situational">
+            <h3>Двоичное дерево поиска (BST)</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Пусть в корне записано 7, слева стоят числа меньше 7, справа — больше. Чтобы найти 8, пойдём вправо к 9. Снова сравним: 8 меньше 9, значит дальше идём влево. На каждом шаге выбираем одну ветку, а вторую пропускаем целиком.</p>
+              <p>Правило относится ко всем потомкам. Если 8 оказалась где-то под левой веткой числа 7, дерево уже неверно, даже если 8 меньше своего родителя. Проверь обход слева, затем сам узел, затем справа. В правильном дереве такой обход выдаёт ключи по возрастанию.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Здесь ключи уникальны. Поиск и вставка идут по одному пути за <code>O(h)</code>, где <var>h</var> — высота дерева. У сбалансированного дерева высота порядка <code>log n</code>. Если вставлять отсортированные ключи в обычное дерево, оно может вытянуться в цепочку высотой <var>n</var>.</p>
+                <p>В задачах узел записан как <code>[ключ, левая ветвь, правая ветвь]</code>. <code>null</code> обозначает пустую ветвь. Например, <code>[7,[4,null,null],[9,null,null]]</code> содержит корень 7 и два листа 4 и 9.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="bfs-variants" data-level="advanced" data-use="situational">
+            <h3>Варианты поиска в ширину (BFS)</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Если на плане два выхода, поставь оба в очередь на расстоянии 0. На первом шаге пометь все клетки в одном шаге от любого выхода, на втором — в двух. Клетка, до которой волна дошла первой, получила кратчайшее расстояние до ближайшего выхода.</p>
+              <p>Иногда важно, с чем мы пришли. Представь, что зашёл в коридор без ключа и увидел запертую дверь. После находки ключа в тот же коридор стоит вернуться. В списке посещённых «коридор без ключа» и «коридор с ключом» будут отдельными записями.</p>
+              <p>Если известны оба конца пути и по рёбрам можно двигаться в обе стороны, веди две волны. Одна ищет от старта, другая от цели. Когда они встретятся, кусков пути уже достаточно, чтобы посчитать полное расстояние.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>В BFS из нескольких источников все стартовые состояния попадают в очередь с расстоянием 0. В BFS по состояниям ключ посещения включает координату и дополнительный признак, например наличие ключа или цвет последнего ребра.</p>
+                <p>При одинаковой цене шага обычный BFS обходит граф состояний за <code>O(V + E)</code>. В двунаправленном поиске каждую волну нужно расширять целым слоем. Для неориентированного графа можно каждый раз брать меньший из двух текущих слоёв.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="graph-connectivity" data-level="advanced" data-use="situational">
+            <h3>Циклы и компоненты графа</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Если модуль <code>A</code> ждёт <code>B</code>, а <code>B</code> снова ждёт <code>A</code>, сначала запустить один из них нельзя. При обходе графа можно держать метку «сейчас проверяю эту ветку». Ссылка на вершину с такой меткой замыкает цикл.</p>
+              <p>В ориентированном графе две вершины относятся к одной сильной компоненте, если каждая достижима из другой. Представь, что каждую такую группу упаковали в одну коробку. Между коробками останутся зависимости, которые можно обработать по порядку.</p>
+              <p>У дорог без направления есть другой вопрос. Если закрыть один участок, станет ли сеть менее связной? Такой участок называют мостом.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Для обхода ориентированного графа можно использовать три состояния: ещё не посещено, в текущей ветке, обработано. Алгоритм Косарайю использует два прохода DFS, второй по рёбрам в обратном направлении. Мосты в неориентированном графе можно найти через время входа и самый ранний доступный предок. Эти проходы занимают <code>O(V + E)</code> до сортировки результата.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="weighted-graphs" data-level="advanced" data-use="situational">
+            <h3>Взвешенные графы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p><strong>Дейкстра.</strong> Прямой путь из <code>A</code> в <code>B</code> стоит 5. Через <code>C</code> можно пройти за <code>1 + 2 = 3</code>. Начни с того, куда пока дешевле всего добраться. После посещения <code>C</code> обнови цену до <code>B</code> с 5 до 3. Если цены переходов неотрицательны, окончательно выбранный самый дешёвый путь уже не станет дешевле.</p>
+              <p><strong>Прим и Краскал.</strong> Представь, что нужно соединить все дома кабелем с минимальными затратами. Прим начинает с одного дома и каждый раз выбирает самый дешёвый кабель от подключённого дома к тому, где связи ещё нет. Краскал сортирует все кабели по цене и берёт очередной, только если тот соединяет две разные группы домов.</p>
+              <p><strong>Непересекающиеся множества.</strong> У каждой группы есть один представитель. Если у двух домов один представитель, они уже связаны. Новый кабель между ними замкнул бы круг. Если представители разные, группы можно объединить.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Взвешенное ребро задаёт стоимость перехода. Дейкстра начинает с расстояния ноль до старта, каждый раз фиксирует ближайшую необработанную вершину и пробует улучшить расстояния соседей. Фиксация корректна при неотрицательных весах.</p>
+                <p>Минимальный остов соединяет все вершины связного неориентированного графа с минимальным суммарным весом. Прим расширяет одно дерево самым лёгким ребром наружу. Краскал перебирает рёбра от лёгких к тяжёлым и соединяет разные компоненты. Для проверки принадлежности компонентам пригодится структура непересекающихся множеств с объединением по размеру и сжатием путей.</p>
+                <p>Перед выбором алгоритма сформулируй цель. Для маршрута между точками нужен кратчайший путь. Для сети, которая дёшево связывает все точки, нужен остов.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="astar" data-level="advanced" data-use="situational">
+            <h3>Поиск маршрута A*</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>На карте Дейкстра знает, сколько уже стоил путь до каждой клетки. A* добавляет к этой цене оценку оставшегося пути. Если двигаться можно только по сторонам клеток, считай шаги до цели по вертикали и горизонтали. Стены могут увеличить путь, поэтому оценка получается снизу.</p>
+              <p>Из очереди берём клетку с наименьшей суммой «сколько уже прошли» и «сколько как минимум осталось». Если из-за стены путь вышел длиннее, очередь выберет другой вариант. Для восстановления пути запоминай, из какой клетки пришло каждое улучшение.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Приоритет <code>f = g + h</code> состоит из известной стоимости пути <code>g</code> и эвристики <code>h</code>. Для шагов по сторонам единичной стоимости манхэттенская оценка допустима и согласована. Если стоимость шага разная, можно умножить расстояние на минимальную возможную цену шага. При <code>h = 0</code> получается порядок Дейкстры.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="constrained-paths" data-level="advanced" data-use="specialized">
+            <h3>Кратчайшие пути с ограничениями</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Пусть прямой рейс стоит 12, а маршрут из двух рейсов стоит 7. Если разрешён только один рейс, подходящая цена — 12. Чтобы посчитать варианты с двумя рейсами, возьми итоги с одного рейса и разреши каждое ребро один раз поверх старого результата.</p>
+              <p>Отдельная таблица на новый шаг важна. Если поправить цену сразу в старой таблице, другой рейс из того же прохода сможет сразу воспользоваться новой ценой. Так незаметно получится маршрут длиннее лимита.</p>
+              <p>У отрицательного ребра стоимость может означать возврат бонуса. Если путь проходит через цикл, который уменьшает итоговую цену, без лимита на шаги этот цикл можно повторять сколько угодно. Для вершин, до которых можно добраться после такого цикла, стоимость можно уменьшать без предела.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Беллман — Форд обновляет расстояния по рёбрам. В графе из <var>V</var> вершин без достижимого отрицательного цикла хватит <var>V − 1</var> раундов. Улучшение на следующем раунде обнаруживает достижимый отрицательный цикл. При ограничении числа рёбер каждый раунд использует снимок предыдущего, а число раундов ограничено лимитом.</p>
+                <p>Флойд — Уоршелл хранит таблицу цен для всех пар. На шаге <var>k</var> пробует пропустить каждый маршрут через вершину <var>k</var>. Это <code>O(V³)</code> времени и <code>O(V²)</code> памяти, что удобно для небольших графов и многих запросов.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="greedy" data-level="intermediate" data-use="common">
+            <h3>Жадные алгоритмы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Допустим, надо закрыть отрезок с 0 до 6 тремя доступными интервалами <code>[0,2)</code>, <code>[0,4)</code> и <code>[3,6)</code>. Сначала выбери среди интервалов, которые цепляются за 0, тот, что дотягивается дальше. После <code>[0,4)</code> сразу можно добавить <code>[3,6)</code>. Вариант с концом 2 оставил бы разрыв перед 3.</p>
+              <p>Жадный алгоритм принимает решение на текущем шаге и движется дальше. В примере дальше протянуть покрытие всегда полезно: всё, что доступно после короткого интервала, остаётся доступным. Проверяй это правило для каждой задачи.</p>
+              <p>Попробуй разменять 8 монетами 1, 4 и 5. Если взять самую большую подходящую монету, получится <code>5 + 1 + 1 + 1</code>. Две монеты по 4 дают ту же сумму меньшим числом монет. Такой маленький пример помогает проверить, можно ли доверять выбору.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Чтобы обосновать жадный шаг, покажи, как в оптимальном решении заменить очередной выбор на жадный без ухудшения. Для покрытия отрезка вариант с более дальним концом сохраняет все возможности продолжения.</p>
+                <p>Для проверки гипотезы попробуй найти контрпример на коротком входе. Когда удачного обмена нет, может пригодиться динамическое программирование. В задачах ниже можно проверить оба способа размена на одинаковых суммах.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="scheduling-decisions" data-level="intermediate" data-use="situational">
+            <h3>Планирование и выбор при неполной информации</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Есть задачи на 8, 1 и 2 минуты, все готовы. Если начать с коротких, две завершатся быстро и среднее ожидание упадёт. Если важны сроки, цель другая: стоит сравнивать крайние сроки и следить, насколько поздно завершилась самая просроченная задача.</p>
+              <p>Иногда будущие варианты неизвестны. Можно посмотреть несколько первых предложений, запомнить лучшее и затем взять первое, которое его превзойдёт. Такая стратегия зависит от условий: например, когда порядок случаен, варианты различны, а цель — выбрать лучший из всех.</p>
+              <p>Если будущее известно, кэш может вытеснить запись, к которой обратятся позже всего. Так можно получить эталон, с которым сравнивают LRU на той же последовательности запросов.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Для известного набора задач без прерываний и с общим временем готовности порядок по длительности минимизирует сумму моментов завершения. Порядок по срокам минимизирует максимальное опоздание в той же модели. Правило наблюдения и выбора связано с задачей оптимальной остановки, а вытеснение по дальнему будущему — с офлайн-алгоритмом Белади.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="random-sampling" data-level="intermediate" data-use="situational">
+            <h3>Случайное перемешивание и выборка</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Чтобы перемешать колоду, выбери случайную карту для последнего места и поменяй её с последней. Дальше выбери из оставшихся для предпоследнего места. Готовые места больше не трогай. Это перемешивание Фишера — Йетса.</p>
+              <p>Если поток может закончиться неожиданно, оставь у себя первый элемент. Когда придёт второй, замени выбранный с вероятностью 1/2. Для третьего вероятность замены 1/3, для четвёртого 1/4. После каждого шага у всех прочитанных элементов шансы одинаковы, а хранится один.</p>
+              <p>Если варианты должны выпадать с разной частотой, представь билеты. Вес 3 означает три билета, вес 1 — один. Выбери билет и посмотри, какому варианту он принадлежит.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Фишер — Йетс занимает <code>O(n)</code> времени и требует равномерного выбора среди оставшихся позиций. Резервуарная выборка из <var>k</var> элементов обрабатывает поток за один проход и хранит <code>O(k)</code> элементов.</p>
+                <p>Для упражнения мы передаём числа генератора как входные данные. Так при самопроверке можно повторить те же обмены. При выборе с целочисленными весами префиксные суммы и бинарный поиск сопоставляют номер билета с вариантом.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="dynamic-programming" data-level="intermediate" data-use="common">
+            <h3>Динамическое программирование</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Возьмём числа <code>[2,7,9]</code>. Хотим набрать максимум, но соседние числа вместе брать нельзя. После первой карточки лучший итог — 2. После второй — 7. Если пропустить третью карточку, итог останется 7. Если взять 9, соседнюю 7 придётся оставить. К 9 можно добавить лучший итог после первой карточки. Получается <code>9 + 2 = 11</code>.</p>
+              <p>Фокус в том, что итоги для коротких частей мы уже знаем. Записываем их и достаём по мере надобности. Когда решение задачи собирается из таких маленьких ответов, это динамическое программирование. <code>dp[i]</code> часто означает «лучший итог для первых <code>i</code> элементов». В другой задаче там может быть, например, число способов попасть в клетку.</p>
+              <p>Можно заполнить ответы по порядку или начать с большого вопроса и запоминать ответы рекурсивных вызовов. Второй способ называется <a href="#data-structure-design">мемоизацией</a>. Например, в подсчёте способов подняться на пятую ступень ответ для третьей пригодится в нескольких ветках.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">Если разные варианты решения зависят от одних и тех же подзадач, вычисляй каждую подзадачу один раз. Сначала сформулируй, что означает состояние <code>dp[i]</code>, затем определи базовые значения и переход. Если нужны только последние состояния, храни их в нескольких переменных.</p>
+            </details>
+            <div class="exercise">
+              <h4>Максимальная сумма без соседей</h4>
+              <p>Дан массив неотрицательных целых чисел. Выбери числа с максимальной суммой так, чтобы среди выбранных индексов не было соседних. Верни сумму. Можно не выбирать ничего.</p>
+              <pre class="example"><code>nums = [2, 1, 1, 2]
+Ответ 4, подходят первый и последний элементы</code></pre>
+              <form class="check" data-answer="12" novalidate hidden>
+                <label for="answer-dp"><strong>Самопроверка</strong> · Какую максимальную сумму можно получить из <code>[2, 7, 9, 3, 1]</code>?</label>
+                <div class="answer-row"><input id="answer-dp" name="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Сумма"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Сравни два варианта. Если берёшь текущий элемент, предыдущий пропускаешь. Если пропускаешь текущий, ответ для предыдущего префикса сохраняется.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>С первой карточкой лучший итог <code>2</code>. Среди первых двух лучше взять <code>7</code>. У третьей карточки выбор между прежними <code>7</code> и суммой <code>2 + 9 = 11</code>. Для четвёртой лучший итог остаётся <code>11</code>, потому что вариант <code>7 + 3</code> меньше. Пятую можно прибавить к итогу после третьей и получить <code>12</code>. Для каждого шага нужны только итоги после предыдущей карточки и после карточки через одну.</p>
+                <p>Контрольный ответ — <code>12</code>.</p>
+                <pre><code class="language-typescript">function maxNonAdjacentSum(nums: number[]): number {
+  let twoBack = 0;
+  let oneBack = 0;
+
+  for (const value of nums) {
+    const best = Math.max(oneBack, twoBack + value);
+    twoBack = oneBack;
+    oneBack = best;
+  }
+
+  return oneBack;
+}</code></pre>
+                <p class="cost">Время <code>O(n)</code> · Память <code>O(1)</code></p>
+              </details>
+            </div>
+          </section>
+
+          <section class="chapter" id="kadane" data-level="intermediate" data-use="common">
+            <h3>Алгоритм Кадане и суммы отрезков</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Найди подряд идущие числа с наибольшей суммой в <code>[4,−7,5,2]</code>. После первых двух чисел текущая сумма равна −3. Если взять следующую 5 вместе с этим хвостом, выйдет 2. Если начать с 5, получится 5. Поэтому начинаем заново, а затем добавляем 2. Лучший отрезок даёт 7.</p>
+              <p>Храни две суммы. Первая отвечает на вопрос «какой лучший отрезок заканчивается прямо здесь?». Вторая хранит рекорд среди всех уже проверенных концов. Если нужны границы, запоминай позицию, с которой начался текущий отрезок.</p>
+              <p>Для произведения понадобятся два текущих результата. Умножение на отрицательное число может превратить самое маленькое произведение в самое большое.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Если <code>ending</code> — максимальная сумма непустого отрезка с концом на предыдущей позиции, следующая равна <code>max(x, ending + x)</code>. Инициализируй состояние первым числом, чтобы получить верный ответ и на полностью отрицательном входе.</p>
+                <p>В кольцевом массиве лучший отрезок либо лежит внутри, либо проходит через границу. Во втором случае он равен сумме всего массива за вычетом минимального внутреннего отрезка. Отдельно обработай случай, когда все числа отрицательны. Каждый из этих проходов занимает <code>O(n)</code> и может использовать <code>O(1)</code> памяти.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="subsequence-dp" data-level="advanced" data-use="situational">
+            <h3>Подпоследовательности и динамика</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Из <code>[3,1,2,4]</code> можно вычеркнуть 3 и оставить возрастающую цепочку <code>[1,2,4]</code>. Порядок оставшихся элементов менять нельзя. Для каждого числа посчитай, какую лучшую цепочку можно закончить на нём. Для 2 подходит цепочка из 1, а для 4 можно продлить цепочку из 1 и 2.</p>
+              <p>В двух строках тоже можно вычёркивать символы. У <code>code</code> и <code>cake</code> остаются общие <code>c</code> и <code>e</code> в том же порядке. Программа начинает с коротких префиксов строк. Если последние буквы совпали, их можно взять. Если разные, проверяем, какую выгоднее исключить.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p><strong>LIS</strong> — наибольшая возрастающая подпоследовательность. В базовом решении <code>dp[i]</code> хранит длину лучшей цепочки, заканчивающейся на <code>i</code>. Проверка всех предшественников занимает <code>O(n²)</code>. Для одной длины можно держать наименьший конец цепочки каждой длины и искать замену бинарным поиском за <code>O(n log n)</code> суммарно.</p>
+                <p><strong>LCS</strong> — наибольшая общая подпоследовательность. Ячейка <code>dp[i][j]</code> отвечает за первые <code>i</code> символов первой строки и <code>j</code> второй. По таблице можно восстановить сами символы, двигаясь от длинных префиксов к коротким.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="backtracking" data-level="intermediate" data-use="common">
+            <h3>Бэктрекинг</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Нужно составить строку из двух пар скобок. После первой <code>(</code> есть два хода. Если добавить ещё <code>(</code>, из <code>((</code> получится <code>(())</code>. Теперь вернись к месту выбора, убрав добавленные скобки, и попробуй закрыть первую пару. Из <code>()</code> получится <code>()()</code>.</p>
+              <p>Так работает перебор с возвратом. Сделай выбор, проверь, можно ли продолжить, и вернись, когда ветка закончилась. Шаг с <code>)</code> без незакрытой <code>(</code> можно отбросить сразу. От перестановки будущих символов этот неправильный префикс уже не исправится.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <p class="theory">Строй ответ по одному выбору. Рекурсивно исследуй допустимые продолжения, затем верни состояние и попробуй следующий вариант. Если часть ответа уже нарушает правило, отбрось всю ветвь.</p>
+            </details>
+            <div class="exercise">
+              <h4>Генерация скобочных последовательностей</h4>
+              <p>Дано целое <code>n</code> от <code>0</code> до <code>8</code>. Верни все правильные последовательности из <code>n</code> пар круглых скобок в любом порядке. Для <code>n = 0</code> единственный вариант — пустая строка.</p>
+              <pre class="example"><code>n = 2
+Ответ ["(())", "()()"]</code></pre>
+              <form class="check" data-answer="5" novalidate hidden>
+                <label for="answer-backtracking"><strong>Самопроверка</strong> · Сколько разных правильных строк получится для <code>n = 3</code>?</label>
+                <div class="answer-row"><input id="answer-backtracking" name="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Число строк"><button class="button" type="submit">Проверить</button></div>
+                <p class="feedback" role="status"></p>
+              </form>
+              <details>
+                <summary>Подсказка</summary>
+                <p>Открывай скобку, пока их меньше <code>n</code>. Закрывай, только если есть незакрытая.</p>
+              </details>
+              <details>
+                <summary>Разбор и код на TypeScript</summary>
+                <p>Для трёх пар начни с <code>(</code>. Если продолжить с <code>((</code>, получится три завершения: <code>((()))</code>, <code>(()())</code> и <code>(())()</code>. Вернись к первой скобке и закрой её. После <code>()</code> остаются две пары, которые дают <code>()(())</code> и <code>()()()</code>. Код убирает добавленный символ после каждой ветки, чтобы следующая начиналась с того же места выбора.</p>
+                <p>Контрольный ответ — <code>5</code>.</p>
+                <pre><code class="language-typescript">function generateParentheses(n: number): string[] {
+  const result: string[] = [];
+  const prefix: string[] = [];
+
+  function build(open: number, closed: number): void {
+    if (closed === n) {
+      result.push(prefix.join(""));
+      return;
+    }
+    if (open &lt; n) {
+      prefix.push("(");
+      build(open + 1, closed);
+      prefix.pop();
+    }
+    if (closed &lt; open) {
+      prefix.push(")");
+      build(open, closed + 1);
+      prefix.pop();
+    }
+  }
+
+  build(0, 0);
+  return result;
+}</code></pre>
+                <p class="cost">При <code>n ≥ 1</code> время <code>O(n · Cₙ)</code>, где <var>Cₙ</var> — число правильных строк. Стек и текущий префикс занимают <code>O(n)</code>, результат — <code>O(n · Cₙ)</code>.</p>
+              </details>
+            </div>
+          </section>
+        </section>
+
+        <section class="module" id="computation" aria-labelledby="computation-title">
+          <header class="module-header">
+            <h2 id="computation-title">Вычисления и параллельность</h2>
+            <p>Разбери вычисления с полиномами и матрицами, затем посчитай работу и глубину параллельных алгоритмов.</p>
+            <ul class="module-links">
+              <li><a href="#numeric-algorithms">Численные алгоритмы</a></li>
+              <li><a href="#matrix-traversal">Двумерные массивы</a></li>
+              <li><a href="#parallel-algorithms">Параллельные алгоритмы</a></li>
+            </ul>
+          </header>
+
+          <section class="chapter" id="numeric-algorithms" data-level="advanced" data-use="specialized">
+            <h3>Численные алгоритмы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p><strong>Схема Горнера.</strong> Посчитай <code>2x² − 3x + 4</code> при <code>x = 2</code>. Начинаем со старшего коэффициента 2. Умножаем на 2 и прибавляем −3, получаем 1. Ещё раз умножаем на 2 и прибавляем 4, получаем 6. Степени <code>x</code> возникают сами по мере умножений.</p>
+              <p><strong>Умножение матриц.</strong> Одна клетка результата складывается из пары «строка и столбец». Возьми строку <code>[1,2]</code> из первой матрицы и столбец <code>[5,6]</code> из второй. Перемножь элементы по порядку и сложи: <code>1×5 + 2×6 = 17</code>.</p>
+              <p><strong>Метод Гаусса — Жордана.</strong> Пусть <code>x + y = 5</code> и <code>y = 2</code>. Вычти второе уравнение из первого, чтобы убрать <code>y</code> и получить <code>x = 3</code>. Алгоритм так убирает лишние неизвестные по очереди. Если у системы одно решение, в конце из каждой строки можно прочитать значение одной неизвестной.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Схема Горнера вычисляет полином, сворачивая его в последовательность шагов <code>value = value × x + coefficient</code> от старшего коэффициента к младшему. Для полинома степени <var>d</var> нужно <var>d</var> умножений. Тем же проходом можно вычислить производную.</p>
+                <p>При умножении матриц элемент результата — скалярное произведение строки первой матрицы и столбца второй. Порядок множителей важен. Например, сдвиг, а затем масштабирование дают другой результат, чем масштабирование со сдвигом.</p>
+                <p>Метод Гаусса — Жордана решает систему уравнений преобразованиями строк расширенной матрицы. Выбирай опорную строку, нормируй её и обнуляй остальные элементы столбца. Для вычислений с плавающей точкой проверяй остаток <code>Ax − b</code> с допустимой погрешностью.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="matrix-traversal" data-level="basic" data-use="common">
+            <h3>Двумерные массивы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>У клетки два адреса: номер строки и номер столбца. При транспонировании эти адреса меняются местами. В прямоугольнике из двух строк по три числа получится три строки по два числа.</p>
+              <p>Чтобы повернуть квадрат на 90° по часовой стрелке, сначала транспонируй его, затем разверни каждую строку. Например, <code>[[1,2],[3,4]]</code> сначала становится <code>[[1,3],[2,4]]</code>, затем <code>[[3,1],[4,2]]</code>.</p>
+              <p>Для спирали держи четыре границы оставшейся области. Прочитал верхнюю строку — сдвинь верхнюю границу. Прочитал правый столбец — сдвинь правую. Перед каждым новым проходом проверь, остались ли клетки.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>В прямоугольной матрице все строки имеют одинаковую длину. Транспонирование меняет размеры с <code>R × C</code> на <code>C × R</code>. Поворот квадратной матрицы на месте посещает <code>O(n²)</code> клеток и может обойтись <code>O(1)</code> дополнительной памяти.</p>
+                <p>Если строки и столбцы отсортированы, удобно начинать поиск с правого верхнего угла. Когда там слишком много, отбрось столбец. Когда мало, отбрось строку. Это даёт <code>O(R + C)</code> проверок.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter" id="parallel-algorithms" data-level="advanced" data-use="specialized">
+            <h3>Параллельные алгоритмы</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p>Нужно сложить <code>[1,2,3,4]</code>. Два исполнителя могут одновременно получить <code>1 + 2 = 3</code> и <code>3 + 4 = 7</code>. В следующем раунде один складывает 3 и 7. Всего сделано три сложения, но пришлось дождаться только двух раундов.</p>
+              <p>Три сложения — <strong>работа</strong>. Два раунда — <strong>глубина</strong>, потому что последний шаг зависит от первого. Так же при чётно-нечётной сортировке можно сравнивать непересекающиеся пары одновременно. Следующий раунд начинается после того, как готовы все пары текущего.</p>
+              <p>В браузере вычисления можно передать <code>Web Worker</code>, чтобы интерфейс продолжал реагировать на клики. Если работникам нужно много передавать друг другу, выигрыш зависит от того, сколько времени стоит эта передача.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Считай работу и глубину отдельно. Работа — общее число операций, глубина — длина самой длинной зависимой цепочки. При попарной редукции массива соседние пары можно обработать одновременно. Чтобы получить одну сумму, всё равно нужно <var>n − 1</var> сложений, но раундов будет <code>⌈log₂ n⌉</code>.</p>
+                <p>Модель PRAM позволяет рассуждать о совместных чтениях и записях в общую память. В заданиях с раундами чтение идёт из состояния на начало раунда. Так можно проверить зависимости даже одним потоком.</p>
+                <p><strong>Чётно-нечётная сортировка обменами (odd–even transposition sort)</strong> сравнивает непересекающиеся пары за один раунд. В следующем раунде пары сдвигаются на одну позицию.</p>
+                <p>На реальном устройстве число ядер ограничено. Время передачи данных и объединения результата учитывай отдельно. Сравни время варианта с одним воркером и нескольких воркеров на одном и том же входе.</p>
+              </div>
+            </details>
+          </section>
+        </section>
+
+        <section class="module" id="models" aria-labelledby="models-title">
+          <header class="module-header">
+            <h2 id="models-title">Модели вычислений</h2>
+            <p>Опиши правила переходами и потренируйся проверять готовые решения.</p>
+            <ul class="module-links">
+              <li><a href="#automata">Автоматы и сложность задач</a></li>
+            </ul>
+          </header>
+
+          <section class="chapter" id="automata" data-level="advanced" data-use="specialized">
+            <h3>Автоматы и сложность задач</h3>
+            <div class="plain-guide">
+              <h4>Простыми словами</h4>
+              <p><strong>Конечный автомат.</strong> У заказа есть текущее состояние. Из «оплачен» можно перейти в «отправлен», а из «отменён» уже нельзя. Автомат хранит последнее состояние и сверяет следующий шаг с таблицей правил. Если по одному символу возможны несколько переходов, можно сохранить сразу несколько текущих состояний.</p>
+              <p><strong>Автомат со стеком.</strong> Некоторые правила требуют помнить, сколько раз что-то открывалось. В строке <code>aaabbb</code> на каждую <code>a</code> положи метку, на каждую <code>b</code> сними одну. Если меток не хватило, они остались в конце или снова начались <code>a</code> после <code>b</code>, строка не подходит.</p>
+              <p><strong>Проверка готового ответа.</strong> Если соседей в графе нужно покрасить в разные цвета, придумать назначение может быть сложно. Когда цвета уже даны, достаточно проверить каждое ребро. Такой приложенный ответ, который можно быстро проверить, здесь называют сертификатом.</p>
+            </div>
+            <details class="theory-details">
+              <summary>Термины и сложность</summary>
+              <div class="theory">
+                <p>Конечный автомат хранит текущее состояние и переходит в новое по очередному символу. Принятие определяется состоянием после последнего символа. Недетерминированный автомат может иметь несколько переходов, поэтому при моделировании можно хранить множество возможных состояний.</p>
+                <p>Магазинный автомат добавляет стек. Он может запоминать произвольное число открытий и сопоставлять им закрытия. В простом языке <code>aⁿbⁿ</code> достаточно хранить высоту стека, потому что все его элементы одинаковы.</p>
+                <p>Для задач из класса <code>NP</code> ответ «да» можно подтвердить сертификатом полиномиальной длины, проверяемым за полиномиальное время. Например, сертификат для задачи о трёхцветной раскраске — конкретные цвета вершин. Проверка цветов на всех рёбрах сама по себе не объясняет, как найти раскраску.</p>
+              </div>
+            </details>
+          </section>
+        </section>
+
+        <section class="chapter" id="solution-checklist">
+          <h2>Чек-лист решения задачи</h2>
+          <ol>
+            <li>Определи размер входа, допустимые значения и формат ответа.</li>
+            <li>Начни с простого подхода. Если он требует слишком много времени или памяти, найди, какие вычисления можно сократить.</li>
+            <li>Обоснуй, почему алгоритм даёт правильный ответ для всех допустимых входных данных.</li>
+            <li>Оцени время работы и расход дополнительной памяти.</li>
+            <li>Вручную прогони обычный пример и один крайний случай, например пустой массив, повторы или отсутствие ответа.</li>
+          </ol>
+        </section>
+
+        <section class="chapter" id="book-notes">
+          <h2>Книги и маршрут чтения</h2>
+          <p>Выбери тему, прочитай её у автора и проверь себя на задачах учебника. Здесь подготовлены свои примеры, объяснения и реализации на TypeScript. Ориентируйся на названия тем, поскольку оглавления разных изданий могут отличаться.</p>
+          <ul class="reading-list">
+            <li><strong>Адитья Бхаргава — «Грокаем алгоритмы».</strong> Начни с бинарного поиска и графов. Затем попробуй <a href="#data-structure-design">обратный индекс для поиска документов</a>. <a href="https://livebook.manning.com/learn/grokking-algorithms-second-edition">Оглавление Manning</a></li>
+            <li><strong>Джей Венгроу — «Грокаем алгоритмы и структуры данных».</strong> Сопоставь стек, хеш-таблицу, кучу и trie с нашими задачами. Для рекурсии начни с <a href="#data-structure-design">мемоизации ответов</a>. <a href="https://store.pragprog.com/titles/jwdsal2/">Издание Pragmatic Bookshelf</a></li>
+            <li><strong>Брайан Кристиан и Том Гриффитс — «Алгоритмы для жизни».</strong> После глав о выборе, кэшировании и расписаниях пройди <a href="#scheduling-decisions">модели планирования и остановки</a> на коротких примерах. <a href="https://us.macmillan.com/books/9781627790369/algorithmstoliveby/">Описание и фрагмент Macmillan</a></li>
+            <li><strong>Томас Кормен — «Алгоритмы. Вводный курс».</strong> Свяжи объяснение маршрутов с нашим поиском в графах, а введение в сжатие — с уроком про <a href="#data-compression">серии и код Хаффмана</a>. <a href="https://mitpress.mit.edu/9780262518802/algorithms-unlocked/">Издание MIT Press</a></li>
+            <li><strong>Стивен Скиена — «Алгоритмы. Руководство по разработке».</strong> Начни с выбора модели задачи. Закрепи его на <a href="#graph-connectivity">циклах, группах зависимостей и мостах</a>. <a href="https://algorist.com/">Сайт автора</a></li>
+            <li><strong>Роберт Седжвик и Кевин Уэйн — «Алгоритмы».</strong> После деревьев и поиска строк перейди к <a href="#graph-connectivity">сильным компонентам</a> и <a href="#data-compression">сжатию</a>. На сайте книги есть иллюстрации работы алгоритмов. <a href="https://algs4.cs.princeton.edu/home/">Сайт книги в Princeton</a></li>
+            <li><strong>Томас Кормен, Чарльз Лейзерсон, Рональд Ривест и Клиффорд Штайн — «Алгоритмы: построение и анализ».</strong> Используй для более строгого разбора <a href="#complexity">рекурсии</a>, <a href="#greedy">жадного выбора</a> и <a href="#weighted-graphs">графов</a>. Попробуй обосновать шаг алгоритма, прежде чем смотреть код. <a href="https://mitpress.mit.edu/9780262367509/introduction-to-algorithms/">Издание MIT Press</a></li>
+          </ul>
+          <h3>Джеффри Макконнелл</h3>
+          <p>Для расширения практикума использованы темы книги Джеффри Макконнелла «Анализ алгоритмов. Активный обучающий подход», третье дополненное издание, ISBN 978-5-94836-216-8. Условия, объяснения и реализации на TypeScript подготовлены для этого учебника.</p>
+          <ul class="reading-list">
+            <li>После <a href="#complexity">анализа сложности</a> почитай в книге о подсчёте операций и рекуррентных соотношениях.</li>
+            <li>Сопоставь <a href="#binary-search">бинарный поиск</a>, <a href="#sorting-selection">сортировку и выбор</a> и <a href="#string-matching">поиск подстрок</a> с главами о поиске, сортировке и совпадениях.</li>
+            <li>К <a href="#numeric-algorithms">численным алгоритмам</a> подходят темы о схеме Горнера, умножении матриц и системах уравнений.</li>
+            <li>Продолжи <a href="#weighted-graphs">взвешенные графы</a> чтением про кратчайшие пути и минимальный остов, а <a href="#parallel-algorithms">параллельность</a> — материалом о PRAM.</li>
+            <li>После <a href="#automata">автоматов и проверки сертификатов</a> переходи к материалу о конечных и магазинных автоматах и классе <code>NP</code>.</li>
+          </ul>
+          <p><a href="https://www.technosphera.ru/lib/book/8">Описание у издателя</a> · <a href="https://www.technosphera.ru/files/book_pdf/0/book_8_3.pdf">Фрагмент с оглавлением</a></p>
+        </section>
+
+        <section class="chapter" id="frontend-guide">
+          <h2>Где алгоритмы используются во frontend-разработке</h2>
+          <p>Сопоставь знакомые вещи — корзину, меню, поиск и графики — с приёмами из учебника. На отдельной странице есть таблица применений и примеры кода.</p>
+          <p><a class="button" href="./frontend.html">Открыть страницу о frontend</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container site-footer"><span>Практикум на TypeScript</span><a href="#top">К началу</a></footer>
+  <template id="practice-check">
+    <form class="check" hidden>
+      <label><strong>Самопроверка</strong></label>
+      <div class="answer-row"><input name="answer" type="text" autocomplete="off" spellcheck="false" placeholder="Результат в формате JSON"><button class="button" type="submit">Проверить</button></div>
+      <p class="feedback" role="status"></p>
+    </form>
+  </template>
+</body>
+</html>

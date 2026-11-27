@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Где алгоритмы используются во frontend-разработке. Примеры из поиска, таблиц, интерфейсов и браузера.">
+  <title>Где алгоритмы используются во frontend-разработке</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">TS</span> Алгоритмы</a>
+      <nav aria-label="Основная навигация">
+        <a href="./index.html#contents">Оглавление учебника</a>
+        <a href="./index.html#book-notes">Книги</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container guide-page" id="main">
+    <section class="chapter">
+      <h1>Где алгоритмы используются во frontend-разработке</h1>
+      <p>Ты уже встречаешь эти подходы, когда строишь меню, фильтруешь каталог, сохраняешь историю действий или ищешь данные. Найди знакомую задачу и открой связанный урок.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Алгоритм или структура</th><th scope="col">Применение во frontend</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a href="./index.html#hash-map">Хеш-таблицы</a></th><td>Собери <code>Map</code> для карточек по ID и <code>Set</code> для выбранных фильтров. Корзина сможет получать цену по ID без нового обхода каталога.</td></tr>
+          <tr><th scope="row"><a href="./index.html#graphs">Деревья</a></th><td>DOM, синтаксическое дерево кода (AST) и вложенные меню состоят из узлов и дочерних ветвей. Из такой модели удобно получить пункты меню или фрагменты разметки.</td></tr>
+          <tr><th scope="row"><a href="./index.html#graph-connectivity">Графы</a></th><td>Импорты модулей и связи между сервисами при внедрении зависимостей можно представить рёбрами. Граф помогает проследить, что зависит от какого модуля, и найти цикл.</td></tr>
+          <tr><th scope="row"><a href="./index.html#complexity">Рекурсия</a></th><td>Компонент меню применяет одно правило к каждому дочернему пункту. У листа детей нет, поэтому вызовы прекращаются.</td></tr>
+          <tr><th scope="row"><a href="./index.html#binary-search">Бинарный поиск</a></th><td>По отсортированным границам строк найди первую видимую строку виртуального списка. Тот же приём ищет ближайшую отметку на таймлайне.</td></tr>
+          <tr><th scope="row"><a href="./index.html#sorting-selection">Сортировки</a></th><td>Упорядочь строки таблицы по цене или дате. При равных ключах стабильная сортировка сохраняет предыдущий порядок, например по имени.</td></tr>
+          <tr><th scope="row"><a href="./index.html#stack">Стек</a></th><td>Для отмены снимай последнее изменение со стека Undo и клади в стек Redo. Новая правка после отмены начинает другую историю, поэтому стек повтора очищается.</td></tr>
+          <tr><th scope="row"><a href="./index.html#stack">Очередь</a></th><td>Очередь уведомлений выдаёт сообщения по порядку. У браузерного event loop могут быть разные очереди задач и отдельная очередь микрозадач. <a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">Стандарт HTML</a></td></tr>
+          <tr><th scope="row"><a href="./index.html#trie">Префиксное дерево (trie)</a></th><td>Палитра команд по первым буквам показывает подходящие названия. Перейди к узлу префикса и собери несколько слов только в его ветке.</td></tr>
+          <tr><th scope="row"><a href="./index.html#data-structure-design">Мемоизация</a></th><td>Запомни результат дорогого подсчёта для тех же входных данных. Если набор данных изменился, учитывай его новую версию в ключе или пересоздавай кеш.</td></tr>
+          <tr><th scope="row"><a href="./index.html#graphs">Поиск в глубину (DFS)</a></th><td>Обойди вложенные категории или пункты меню. Можно сразу собрать полный путь до найденного элемента, например «Каталог → Обувь → Кроссовки».</td></tr>
+          <tr><th scope="row"><a href="./index.html#bfs-variants">Поиск в ширину (BFS)</a></th><td>Найди ближайший выход на сетке или достижимый элемент за наименьшее число переходов одинаковой стоимости.</td></tr>
+          <tr><th scope="row"><a href="./index.html#subsequence-dp">Динамическое программирование</a></th><td>Возьми общую подпоследовательность двух коротких версий текста и покажи, какие части изменились. Результаты по маленьким фрагментам переиспользуются в больших.</td></tr>
+          <tr><th scope="row"><a href="./index.html#lru-cache">Кэш LRU</a></th><td>Оставляй в памяти несколько недавних предпросмотров документов. Открытие обновляет давность, а при заполнении уходит запись, к которой дольше всего не обращались.</td></tr>
+          <tr><th scope="row"><a href="./index.html#graphs">Топологическая сортировка</a></th><td>Загружай виджеты после их зависимостей. Для графа без циклов можно получить допустимый порядок. Циклические зависимости сначала выяви, чтобы обработать их по группам.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="chapter">
+      <h2>Цена товара в корзине</h2>
+      <p>Один раз создай словарь из каталога. Следующие пересчёты корзины читают цену по ID. Повторный ID означает ещё одну штуку. При загрузке новых цен построй словарь для обновлённого каталога.</p>
+      <pre><code>const prices = new Map([["tea", 100], ["coffee", 250]]);
+const cart = ["coffee", "tea", "tea"];
+const total = cart.reduce((sum, id) =&gt; sum + (prices.get(id) ?? 0), 0);
+// 450</code></pre>
+    </section>
+
+    <section class="chapter">
+      <h2>Первая видимая строка списка</h2>
+      <p>Храни нижние границы строк в пикселях. При прокрутке ищи первую строку, у которой нижняя граница строго больше <code>scrollTop</code>. Если высоты строк изменились, обнови границы перед следующим поиском.</p>
+      <pre><code>function firstVisibleRow(bottoms: number[], scrollTop: number): number {
+  let left = 0;
+  let right = bottoms.length;
+  while (left &lt; right) {
+    const mid = left + Math.floor((right - left) / 2);
+    if (bottoms[mid] &lt;= scrollTop) left = mid + 1;
+    else right = mid;
+  }
+  return left;
+}
+
+firstVisibleRow([24, 60, 94], 58); // 1</code></pre>
+      <p>При <code>scrollTop = 60</code> вторая строка уже над видимой областью. Ответ будет <code>2</code>.</p>
+    </section>
+  </main>
+
+  <footer class="container site-footer"><a href="./index.html#contents">К оглавлению учебника</a><a href="#top">К началу страницы</a></footer>
+</body>
+</html>
